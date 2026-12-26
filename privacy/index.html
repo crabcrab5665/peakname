@@ -1,191 +1,974 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <meta name="apple-mobile-web-app-capable" content="yes">
-	<meta HTTP-EQUIV="EXPIRES" CONTENT="Mon, 22 Jul 2002 11:12:01 GMT">
-    <title>PeakName - 隱私權政策</title>
-    <style>
-    	@charset "UTF-8";
-		* {
-			-webkit-tap-highlight-color: transparent;
-			-webkit-box-sizing: border-box;
-			-moz-box-sizing: border-box;
-			box-sizing: border-box;
-			-webkit-overflow-scrolling: touch;
-		}
-		::-moz-selection {
-			background: #DDDDDD;
-		}
-		::selection {
-			background: #DDDDDD;
-		}
-		a {
-			cursor: pointer;
-			text-decoration: none;
-			color: #FF6400;
-			overflow-wrap: anywhere;
-		}
-		a:active {
-			opacity: 0.75;
-		}
-    	html, body, input, button, select, textarea {
-			color: #888888;
-			font-family: "Helvetica Neue", Helvetica, Arial, "微軟正黑體", "微软雅黑", "メイリオ", "맑은 고딕", sans-serif;
-		}
-		html, body {
-			overflow-x: hidden;
-			background-color: #FFFFFF;
-		}
-		body {
-			margin: 0px;
-			height: auto;
-			font-size: 16px;
-		}
-		#header {
-			color: #FFFFFF;
-			width: 100%;
-			background-color: #0D3D3B;
-			font-size: 30px;
-			padding: 25px;
-			padding-bottom: 30px;
-		    padding-top: max(30px, constant(safe-area-inset-bottom));
-		    padding-top: max(30px, env(safe-area-inset-bottom));
-		}
-		#content {
-			background-color: #FFFFFF;
-			padding-left: 25px;
-			padding-right: 25px;
-			position: relative;
-		    padding-bottom: max(3px, constant(safe-area-inset-bottom));
-		    padding-bottom: max(3px, env(safe-area-inset-bottom));
-		}
-		.item {
-			padding-top: 22px;
-			padding-bottom: 22px;
-			border-bottom: 1px solid #DDDDDD;
-		}
-		.item.end {
-			border-bottom: 0px solid #DDDDDD;
-		}
-		.subitem {
-			margin-bottom: 15px;
-		}
-		.subitem.end {
-			margin-bottom: 0px;
-		}
-		.item .title {
-			margin-bottom: 10px;
-			font-size: 18px;
-			color: #555555;
-			font-weight: bold;
-		}
-		.item .subtitle {
-			margin-bottom: 5px;
-			color: #555555;
-			font-size: 18px;
-		}
-		.item.end .info {
-			margin-top: 5px;
-		}
-		#padding-bottom {
-			background-color: #FFFFFF;
-		}
-	</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3D3B">
+<title>PeakName - Privacy Policy</title>
+<style>
+:root { color-scheme: light; --bar: #0D3D3B; --text: #595959; --strong: #333; --line: #DDD; --link: #B84700; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #FFF; color: var(--text); font-size: 16px; line-height: 1.7; overflow-wrap: break-word;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+:lang(zh-TW) { font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; }
+:lang(zh-CN) { font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+:lang(ja) { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif; line-break: strict; }
+:lang(ko) { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(25px, env(safe-area-inset-left)); padding-right: max(25px, env(safe-area-inset-right)); }
+.top, .bar { background: var(--bar); color: #FFF; }
+.top { padding-top: max(16px, env(safe-area-inset-top)); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.brand { flex: none; font-size: 17px; letter-spacing: .02em; }
+.pick { display: none; position: relative; min-width: 0; align-items: center; color: #FFF; }
+.js .pick { display: inline-flex; }
+.pick svg { position: absolute; left: 12px; width: 18px; height: 18px; pointer-events: none; }
+.pick .arrow { left: auto; right: 10px; width: 14px; height: 14px; }
+select { appearance: none; -webkit-appearance: none; margin: 0; width: 100%; min-width: 0; min-height: 44px; padding: 8px 32px 8px 38px; text-overflow: ellipsis; border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 22px; background: transparent; color: inherit; font: inherit; font-size: 16px; line-height: 1.4; cursor: pointer; }
+select option { color: #222; background: #FFF; }
+.bar { padding: 14px 0 26px; }
+h1 { margin: 0; font-size: 30px; font-weight: 500; line-height: 1.35; }
+.date { margin: 6px 0 0; font-size: 15px; opacity: .85; }
+.list { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list a { display: inline-block; margin: 0 14px 0 0; padding: 6px 0; }
+.js .list { display: none; }
+.js section { display: none; }
+.js[data-lang="zh-TW"] section[lang="zh-TW"],
+.js[data-lang="en"] section[lang="en"],
+.js[data-lang="ja"] section[lang="ja"],
+.js[data-lang="ko"] section[lang="ko"],
+.js[data-lang="zh-CN"] section[lang="zh-CN"],
+.js[data-lang="de"] section[lang="de"],
+.js[data-lang="fr"] section[lang="fr"],
+.js[data-lang="es"] section[lang="es"],
+.js[data-lang="it"] section[lang="it"],
+.js[data-lang="id"] section[lang="id"] { display: block; }
+.item { padding: 22px 0; border-top: 1px solid var(--line); }
+.item.intro { border-top: 0; }
+h2 { margin: 0 0 8px; color: var(--strong); font-size: 18px; font-weight: 700; line-height: 1.45; }
+p { margin: 0; }
+p + p, p + ul, ul + p { margin-top: 12px; }
+ul { margin: 0; padding-left: 1.25em; }
+li + li { margin-top: 8px; }
+strong { color: var(--strong); font-weight: 600; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, select:focus-visible { outline: 3px solid #FF6400; outline-offset: 2px; border-radius: 4px; }
+select:focus-visible { border-radius: 22px; }
+section > .wrap:last-child { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+@media (max-width: 350px) {
+  .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .top .wrap { gap: 10px; }
+  .pick select { padding-left: 34px; padding-right: 28px; }
+  .pick svg { left: 11px; }
+  .pick .arrow { left: auto; right: 9px; }
+}
+@media print { .top .pick, .list { display: none !important; } .top, .bar { background: none; color: #000; } body { color: #000; } }
+</style>
+<script>
+(function () {
+  var codes = ['zh-TW', 'en', 'ja', 'ko', 'zh-CN', 'de', 'fr', 'es', 'it', 'id'];
+  function match(tag) {
+    tag = String(tag || '').toLowerCase().replace(/_/g, '-');
+    var main = tag.split('-')[0];
+    if (main === 'zh') return /-hans/.test(tag) ? 'zh-CN' : /-(hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN';
+    if (main === 'in') return 'id';
+    for (var i = 0; i < codes.length; i++) if (codes[i] === main) return codes[i];
+    return '';
+  }
+  function pick() {
+    var query = /[?&]lang=([^&#]*)/.exec(location.search), found = match(query && query[1]) || match(location.hash.slice(1));
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; !found && i < list.length; i++) found = match(list[i]);
+    return found || 'en';
+  }
+  var root = document.documentElement;
+  root.className = 'js';
+  window.showLanguage = function (code) {
+    root.lang = code;
+    root.setAttribute('data-lang', code);
+  };
+  window.showLanguage(pick());
+})();
+</script>
 </head>
-
 <body>
-	<div id="header">
-		PeakName - 隱私權政策
-	</div>
-	<div id="content">
-		<div class="item">
-			<div class="subitem">
-				<div class="info">
-					本隱私權政策適用於由 Hong Shao Chen（洪劭辰）於 App Store 和 Google Play 商店發布之應用程式<br/>「PeakName」（套件名稱：com.crabcrab5665.peakname）<br/>以下簡稱「本程式」。
-				</div>
-			</div>
-			<div class="subitem">
-				<div class="info">
-					This Privacy Policy applies to the app "PeakName"<br/>(package name: com.crabcrab5665.peakname),<br/>published on App Store and Google Play by Hong Shao Chen (洪劭辰).
-				</div>
-			</div>
-			<div class="subitem end">
-				<div class="info">
-					開發人員 Developer：Hong Shao Chen（洪劭辰）<br/>聯絡信箱 Contact：crabcrab5665@gmail.com<br/>生效日期 Effective date：2026 年 9 月 16 日
-				</div>
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">一、資料存取</div>
-			<div class="info">
-				本程式會儲存部分操作設定，讓使用者下次開啟 APP 時可以保留設定值。<br/>這些資訊只會儲存在本機，不會傳送出去。
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">二、使用的權限</div>
-			<div class="subitem">
-				<div class="subtitle">相機</div>
-				<div class="info">
-					這是一款將相機所拍攝的真實山景，以及虛擬的山形輪廓結合而成的 AR 應用程式，所以需要提供相機權限。
-				</div>
-			</div>
-			<div class="subitem">
-				<div class="subtitle">位置</div>
-				<div class="info">
-					本程式是依照使用者的位置來呈現周圍的山形輪廓，所以需要提供位置權限，只有在 APP 開啟的狀態下才會抓取當前的位置資訊，不會在背景執行。
-				</div>
-			</div>
-			<div class="subitem end">
-				<div class="subtitle">儲存裝置</div>
-				<div class="info">
-					首次拍攝照片時，系統會要求提供此權限，才可以將拍攝的相片保存在手機相簿裡，但 Android 10 以後的版本不需要此權限也可以保存相片。
-				</div>
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">三、廣告</div>
-			<div class="info">
-				本程式播放的廣告是使用 Google 提供的 AdMob 服務，AdMob 可能會自動取得用戶資訊，例如廣告識別碼（iOS 用戶可自行決定是否要提供），詳細內容請參閱下列 Google 廣告隱私權政策連結。
-			</div>
-			<div class="info">
-				<a href="https://policies.google.com/technologies/ads?hl=zh-TW" target="_blank">https://policies.google.com/technologies/ads?hl=zh-TW</a>
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">四、應用程式內購買</div>
-			<div class="info">
-				專業版（Pro）的購買是由 App Store 和 Google Play 帳款服務處理，本程式不會取得或儲存您的付款資訊。
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">五、資料保留與刪除</div>
-			<div class="info">
-				本程式儲存於手機上的設定值，會在您解除安裝本程式或清除應用程式資料時一併刪除。<br/>本程式拍攝並存入相簿的照片由您自行管理。<br/>由 AdMob 收集的資料，其保留與刪除方式請參閱 Google 的隱私權政策。
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">六、資料安全</div>
-			<div class="info">
-				除第三節所述 AdMob 廣告服務可能取得的資訊外，本程式本身不會將您的位置、照片或設定資料上傳至任何伺服器。
-			</div>
-		</div>
-		<div class="item">
-			<div class="title">七、政策變更</div>
-			<div class="info">
-				本政策如有修改，將更新於本頁面並調整生效日期。
-			</div>
-		</div>
-		<div class="item end">
-			<div class="title">八、聯絡我們</div>
-			<div class="info">
-				如對本隱私權政策有任何疑問，請來信：crabcrab5665@gmail.com
-			</div>
-		</div>
-	</div>
-	<div id="padding-bottom"></div>
+<header class="top"><div class="wrap">
+<span class="brand">PeakName</span>
+<label class="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 4.2 6.2 4.2 9.5s-1.2 6.5-4.2 9.5c-3-3-4.2-6.2-4.2-9.5s1.2-6.5 4.2-9.5z"/></svg><select id="lang" aria-label="Language">
+<option value="zh-TW" lang="zh-TW">繁體中文</option>
+<option value="en" lang="en">English</option>
+<option value="ja" lang="ja">日本語</option>
+<option value="ko" lang="ko">한국어</option>
+<option value="zh-CN" lang="zh-CN">简体中文</option>
+<option value="de" lang="de">Deutsch</option>
+<option value="fr" lang="fr">Français</option>
+<option value="es" lang="es">Español</option>
+<option value="it" lang="it">Italiano</option>
+<option value="id" lang="id">Bahasa Indonesia</option>
+</select><svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg></label>
+</div></header>
+<nav class="list" aria-label="Languages"><div class="wrap">
+<a href="#zh-TW" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+<a href="#en" lang="en" hreflang="en">English</a>
+<a href="#ja" lang="ja" hreflang="ja">日本語</a>
+<a href="#ko" lang="ko" hreflang="ko">한국어</a>
+<a href="#zh-CN" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+<a href="#de" lang="de" hreflang="de">Deutsch</a>
+<a href="#fr" lang="fr" hreflang="fr">Français</a>
+<a href="#es" lang="es" hreflang="es">Español</a>
+<a href="#it" lang="it" hreflang="it">Italiano</a>
+<a href="#id" lang="id" hreflang="id">Bahasa Indonesia</a>
+</div></nav>
+<main>
+<section id="zh-TW" lang="zh-TW">
+<div class="bar"><div class="wrap"><h1>隱私權政策</h1><p class="date">生效日期：2026 年 12 月 26 日</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName 由 Hong Shao Chen（洪劭辰）發行，可以在 Google Play 和 App Store 下載（套件名稱 com.crabcrab5665.peakname）。這份政策說明 PeakName 會用到哪些資料、用來做什麼，以及會傳給誰。</p></div>
+<div class="item"><h2>重點</h2>
+<ul>
+<li>不需要註冊帳號。開發者沒有伺服器，App 不會把你的資料傳給開發者。</li>
+<li>相機的畫面只在手機上處理，不會上傳。</li>
+<li>下載地形、查詢地名和即時影像時，會把地圖上的位置（可能就是你的位置）傳給提供資料的服務。</li>
+<li>免費版有 Google AdMob 的廣告。App 不會把你的 GPS 位置提供給廣告。</li>
+<li>訂閱由 Google Play 或 App Store 處理，開發者拿不到你的付款資料。</li>
+</ul>
+</div>
+<div class="item"><h2>1. 存在手機上的資料</h2>
+<p>下面這些資料只存在你的手機上，不會傳給開發者：</p>
+<ul>
+<li>設定，例如語言、單位和要顯示的地標類型</li>
+<li>上次瀏覽的位置，以及你長按過的地點（用來決定要不要再顯示操作提示）</li>
+<li>當天使用 AR 模式的地點和拍照次數（用來計算免費版的限制）</li>
+<li>訂閱的狀態和方案</li>
+<li>下載的地形和地圖</li>
+</ul>
+<p>如果你開啟了手機的備份功能（Google 或 iCloud），這些資料可能會包含在你自己的備份裡。</p>
+</div>
+<div class="item"><h2>2. 權限</h2>
+<p>這些權限都可以不允許，App 的其他功能仍然可以使用，之後也可以在手機的設定更改。</p>
+<ul>
+<li><strong>位置</strong>：在地圖上顯示你的位置，計算從那裡看得到哪些山。計算都在手機上進行。只有在你使用 App 時才會取得位置，不會在背景取得。</li>
+<li><strong>相機</strong>：在 AR 模式把山峰名稱疊在相機的畫面上。畫面只在手機上即時處理，不會錄影或上傳；按下拍照時才會存成照片。</li>
+<li><strong>照片</strong>：把你拍的照片存進相簿，不會讀取相簿裡的其他照片。照片裡會記錄拍攝的位置（經緯度和海拔），分享照片時對方也看得到。存照片時，iPhone 和 Android 9 以前的版本會先詢問權限，Android 10 以後的版本不需要權限。</li>
+<li><strong>通知</strong>（Android）：下載地形時顯示進度。</li>
+</ul>
+</div>
+<div class="item"><h2>3. App 會連線的服務</h2>
+<p>App 需要網路才能下載資料。和任何網路連線一樣，這些服務會看到你的 IP 位址（可以推算大概的地區），並依照它們自己的隱私權政策處理收到的資料。</p>
+<ul>
+<li><strong>Mapterhorn</strong>（地形）：傳送要下載的地形圖磚編號，也就是你瀏覽或下載的地區。</li>
+<li><strong>Geoapify</strong>（地圖和地名）：傳送地球頁要顯示的地圖圖磚編號；查詢地名時，傳送那個地點的經緯度，可能就是你的位置。<a href="https://www.geoapify.com/privacy-policy/">Geoapify 的隱私權政策（英文）</a></li>
+<li><strong>Windy</strong>（即時影像）：傳送目前瀏覽地區的經緯度，查詢附近的攝影機，並下載攝影機的照片。點開影像時，會在 App 裡開啟 Windy 的播放網頁，裡面可能有 Windy 的廣告。可以在圖層選單關掉「查看當地即時影像」。<a href="https://account.windy.com/agreements/windy-privacy-policy">Windy 的隱私權政策（英文）</a></li>
+<li><strong>Google Play 服務 AR 版（ARCore）</strong>（Android 的 AR 模式）：由 Google 提供，受 Google 隱私權政策規範。Google 會收集帳戶或裝置的識別碼、效能和診斷資料，以及使用了哪些 AR 功能，用來分析和改善 AR。PeakName 沒有使用會把相機畫面或位置傳給 Google 的 ARCore 功能。<a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=zh-TW">ARCore 如何處理資料（英文）</a>、<a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a></li>
+<li><strong>ARKit</strong>（iPhone 和 iPad 的 AR 模式）：系統內建的 AR 功能，相機的畫面在裝置上處理。</li>
+<li><strong>地圖 App 和分享</strong>：你選擇用地圖 App 開啟某個地點，或分享位置時，會把那個地點的經緯度交給你選的 App。</li>
+<li><strong>網路檢查</strong>：讀不到訂閱方案時，App 會連到 Google（Android）或 Apple（iPhone）的網路檢查網址，確認手機有沒有網路，不會傳送其他資料。</li>
+</ul>
+</div>
+<div class="item"><h2>4. 廣告（免費版）</h2>
+<p>免費版會顯示 Google AdMob 的廣告：畫面下方的橫幅廣告，以及換地點使用 AR 模式時的影片廣告。為了顯示廣告、分析成效和防止詐騙，Google 會收集：</p>
+<ul>
+<li>裝置的識別碼，例如 Android 的廣告 ID。iPhone 版不會要求追蹤的權限，所以廣告拿不到 iPhone 的廣告識別碼（IDFA）。</li>
+<li>IP 位址（可以推算大概的地區）</li>
+<li>使用紀錄，例如開啟 App、觀看和點擊廣告</li>
+<li>診斷資料，例如當機紀錄和效能</li>
+</ul>
+<p>App 不會把你的 GPS 位置提供給廣告。訂閱專業版後不會顯示這些廣告。</p>
+<p>在歐洲經濟區、英國和瑞士，App 會先徵求你的同意，之後可以隨時在「關於」頁的「廣告隱私設定」更改。Android 使用者也可以在手機的設定重設或刪除廣告 ID。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何運用來自採用 Google 服務的網站和應用程式的資訊</a></p>
+</div>
+<div class="item"><h2>5. 購買和商店的資料</h2>
+<p>付款由 Google Play 或 App Store 處理，開發者拿不到你的付款資料（例如信用卡號）。App 會向商店確認你目前有沒有有效的訂閱、是哪一個方案，結果只存在手機上。</p>
+<p>商店會提供開發者訂單資料，例如訂單編號、日期、金額、裝置型號，以及購買者的國家、城市和郵遞區號；也會提供統計資料，和使用者同意分享的當機報告。這些資料不包含你的姓名和付款資料，開發者只用來處理退款、記帳和修正 App 的問題。</p>
+</div>
+<div class="item"><h2>6. 保留和刪除</h2>
+<ul>
+<li>手機上的資料會保留到你清除 App 的資料或解除安裝為止。下載的地形也可以在地球頁的「離線地圖」刪除。</li>
+<li>你拍的照片存在相簿裡，由你自己管理。</li>
+<li>App 不會把資料傳給開發者。第 3～5 節的服務和商店收到的資料，請依照它們的隱私權政策提出要求，也可以寫信給開發者。</li>
+</ul>
+</div>
+<div class="item"><h2>7. 資料安全</h2>
+<p>App 和這些服務之間都使用加密的連線（HTTPS）。</p>
+</div>
+<div class="item"><h2>8. 歐洲經濟區、英國和瑞士的使用者</h2>
+<p>處理資料的法律依據是：提供你使用的功能（顯示位置、下載地形、查詢地名和即時影像、處理訂閱），以及你的同意（廣告和手機的權限）。同意可以隨時撤回。</p>
+<p>你有權查詢、更正、刪除你的資料，限制或反對處理，以及取得一份副本。你可以向上面的服務提出，也可以寫信給開發者。如果你認為資料的處理不符合法律，可以向當地的資料保護機關申訴。</p>
+</div>
+<div class="item"><h2>9. 政策變更</h2>
+<p>這份政策有變更時，會公布在這個網頁，並更新生效日期。</p>
+</div>
+<div class="item"><h2>10. 聯絡方式</h2>
+<p>對這份政策有任何問題，請寫信給開發者 Hong Shao Chen（洪劭辰）：<a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="en" lang="en">
+<div class="bar"><div class="wrap"><h1>Privacy Policy</h1><p class="date">Effective date: December 26, 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName is published by Hong Shao Chen (洪劭辰) and is available on Google Play and the App Store (package name: com.crabcrab5665.peakname). This policy explains what data PeakName uses, why, and who receives it.</p></div>
+<div class="item"><h2>At a glance</h2>
+<ul>
+<li>No account is needed. The developer has no server, and the app never sends your data to the developer.</li>
+<li>The camera view is processed only on your phone and is never uploaded.</li>
+<li>To download terrain and look up place names and live webcams, the app sends the location on the map (which may be your own) to the services that provide the data.</li>
+<li>The free version shows Google AdMob ads. The app doesn't provide your GPS location for ads.</li>
+<li>Subscriptions are handled by Google Play or the App Store. The developer never receives your payment details.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Data stored on your phone</h2>
+<p>The following data is stored only on your phone and is never sent to the developer:</p>
+<ul>
+<li>Settings, such as the language, the units, and the types of landmarks to show</li>
+<li>The last place you viewed, and places you have long-pressed (used to decide whether to show the tip again)</li>
+<li>The places where you used AR mode that day and the number of photos you took (used for the limits of the free version)</li>
+<li>The status and plan of your subscription</li>
+<li>Downloaded terrain and maps</li>
+</ul>
+<p>If backup is turned on for your phone (Google or iCloud), this data may be included in your own backup.</p>
+</div>
+<div class="item"><h2>2. Permissions</h2>
+<p>You can decline any of these permissions and still use the app's other features. You can also change your choice later in your phone's settings.</p>
+<ul>
+<li><strong>Location</strong>: Shows where you are on the map and finds which mountains you can see from there. This is calculated on your phone. The app gets your location only while you are using it, never in the background.</li>
+<li><strong>Camera</strong>: Shows peak names over the camera view in AR mode. The view is processed on your phone in real time and is never recorded or uploaded. It is saved as a photo only when you press the shutter button.</li>
+<li><strong>Photos</strong>: Saves the photos you take to your photo album. The app doesn't read your other photos. Each photo includes where it was taken (latitude, longitude, and elevation), and anyone you share the photo with can see this too. To save photos, the app asks for permission on iPhone and on Android 9 or earlier. Android 10 and later don't require it.</li>
+<li><strong>Notifications</strong> (Android): Shows the progress while terrain is downloading.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Services the app connects to</h2>
+<p>The app needs an internet connection to download data. As with any internet connection, these services can see your IP address, which can indicate your approximate area. Each service handles the data it receives under its own privacy policy.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (terrain): The app sends the numbers of the terrain tiles to download, which correspond to the area you are viewing or downloading.</li>
+<li><strong>Geoapify</strong> (maps and place names): The app sends the numbers of the map tiles shown on the globe page. To look up a place name, it sends the latitude and longitude of that place, which may be your location. <a href="https://www.geoapify.com/privacy-policy/">Geoapify privacy policy</a></li>
+<li><strong>Windy</strong> (live webcams): The app sends the latitude and longitude of the area you are viewing to find nearby cameras, and downloads their photos. Opening a camera loads Windy's player page inside the app, which may show Windy's own ads. You can turn off “Show live webcams” in the layers menu. <a href="https://account.windy.com/agreements/windy-privacy-policy">Windy privacy policy</a></li>
+<li><strong>Google Play Services for AR (ARCore)</strong> (AR mode on Android): Provided by Google and governed by the Google Privacy Policy. Google collects account or device identifiers, performance and diagnostic data, and which AR features are used, in order to analyze and improve AR. PeakName doesn't use the ARCore features that send camera images or your location to Google. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=en">How ARCore handles your data</a>, <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a></li>
+<li><strong>ARKit</strong> (AR mode on iPhone and iPad): An AR feature built into the system. The camera view is processed on your device.</li>
+<li><strong>Map apps and sharing</strong>: When you choose to open a place in a map app or share a location, the latitude and longitude of that place are passed to the app you choose.</li>
+<li><strong>Connection check</strong>: If the subscription plans can't be loaded, the app contacts a connection-check address run by Google (Android) or Apple (iPhone) to see whether the phone is online. No other data is sent.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Ads (free version)</h2>
+<p>The free version shows Google AdMob ads: a banner at the bottom of the screen, and a video when you use AR mode in a new place. To show ads, measure their performance, and prevent fraud, Google collects:</p>
+<ul>
+<li>Device identifiers, such as the advertising ID on Android. The iPhone version doesn't ask for permission to track you, so the iPhone's advertising identifier (IDFA) isn't available to ads.</li>
+<li>The IP address, which can indicate your approximate area</li>
+<li>Usage data, such as opening the app and watching or tapping ads</li>
+<li>Diagnostic data, such as crash logs and performance</li>
+</ul>
+<p>The app doesn't provide your GPS location for ads. Pro subscribers don't see these ads.</p>
+<p>In the European Economic Area, the UK, and Switzerland, the app asks for your consent first, and you can change it at any time under “Ad privacy settings” on the “About” page. On Android, you can also reset or delete the advertising ID in your phone's settings.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use its services</a></p>
+</div>
+<div class="item"><h2>5. Purchases and data from the stores</h2>
+<p>Payments are handled by Google Play or the App Store. The developer never receives your payment details (such as your card number). The app asks the store whether you have an active subscription and which plan it is, and keeps the answer only on your phone.</p>
+<p>The stores provide the developer with order information, such as the order number, date, amount, device model, and the buyer's country, city, and postal code. They also provide statistics, and crash reports from users who agreed to share them. None of this includes your name or payment details. The developer uses it only to handle refunds, keep accounts, and fix problems in the app.</p>
+</div>
+<div class="item"><h2>6. Keeping and deleting data</h2>
+<ul>
+<li>Data on your phone is kept until you clear the app's data or uninstall the app. You can also delete downloaded terrain under “Offline maps” on the globe page.</li>
+<li>The photos you take are in your photo album, and you manage them yourself.</li>
+<li>The app never sends data to the developer. For data received by the services and stores in sections 3 to 5, please make your request under their privacy policies. You can also write to the developer.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Security</h2>
+<p>All connections between the app and these services are encrypted (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Users in the European Economic Area, the UK, and Switzerland</h2>
+<p>The legal bases for processing are providing the features you use (showing your location, downloading terrain, looking up place names and webcams, and handling subscriptions) and your consent (for ads and for your phone's permissions). You can withdraw your consent at any time.</p>
+<p>You have the right to access, correct, and delete your data, to restrict or object to its processing, and to receive a copy of it. You can contact the services above or write to the developer. If you believe your data is processed unlawfully, you can file a complaint with your local data protection authority.</p>
+</div>
+<div class="item"><h2>9. Changes to this policy</h2>
+<p>If this policy changes, the new version will be published on this page with a new effective date.</p>
+</div>
+<div class="item"><h2>10. Contact</h2>
+<p>If you have any questions about this policy, please write to the developer, Hong Shao Chen (洪劭辰): <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="ja" lang="ja">
+<div class="bar"><div class="wrap"><h1>プライバシーポリシー</h1><p class="date">発効日：2026年12月26日</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakNameは、Hong Shao Chen（洪劭辰）が公開しているアプリで、Google PlayとApp Storeからダウンロードできます（パッケージ名：com.crabcrab5665.peakname）。このポリシーでは、PeakNameがどのようなデータを何のために使用し、どこに送信するかを説明します。</p></div>
+<div class="item"><h2>要点</h2>
+<ul>
+<li>アカウント登録は不要です。開発者のサーバーはなく、アプリがお客様のデータを開発者に送信することはありません。</li>
+<li>カメラの映像はスマートフォン内でのみ処理し、アップロードしません。</li>
+<li>地形のダウンロードや、地名・ライブカメラの検索の際は、地図上の位置（現在地の場合もあります）をデータ提供元のサービスに送信します。</li>
+<li>無料版にはGoogle AdMobの広告が表示されます。アプリがGPSの位置情報を広告に提供することはありません。</li>
+<li>サブスクリプションのお支払いはGoogle PlayまたはApp Storeが処理し、開発者がお支払い情報を受け取ることはありません。</li>
+</ul>
+</div>
+<div class="item"><h2>1. スマートフォンに保存されるデータ</h2>
+<p>次のデータはスマートフォン内にのみ保存され、開発者に送信されることはありません。</p>
+<ul>
+<li>設定（言語、単位、表示するランドマークの種類など）</li>
+<li>最後に表示した場所と、長押しした場所（操作のヒントをもう一度表示するかどうかの判断に使用します）</li>
+<li>その日にARモードを使った場所と、撮影した枚数（無料版の制限の計算に使用します）</li>
+<li>サブスクリプションの状態とプラン</li>
+<li>ダウンロードした地形と地図</li>
+</ul>
+<p>スマートフォンのバックアップ（GoogleまたはiCloud）をオンにしている場合、これらのデータがお客様ご自身のバックアップに含まれることがあります。</p>
+</div>
+<div class="item"><h2>2. 権限</h2>
+<p>どの権限も、許可しなくてもアプリのほかの機能は使えます。あとからスマートフォンの設定で変更することもできます。</p>
+<ul>
+<li><strong>位置情報</strong>：地図に現在地を表示し、そこから見える山を計算するために使用します。計算はスマートフォン内で行います。位置情報を取得するのはアプリの使用中だけで、バックグラウンドで取得することはありません。</li>
+<li><strong>カメラ</strong>：ARモードで、カメラの映像に山の名前を重ねて表示するために使用します。映像はスマートフォン内でリアルタイムに処理し、録画やアップロードはしません。写真として保存するのは、撮影ボタンを押したときだけです。</li>
+<li><strong>写真</strong>：撮影した写真をアルバムに保存するために使用します。アルバム内のほかの写真を読み取ることはありません。写真には撮影場所（緯度・経度、標高）が記録され、写真を共有すると、相手もその情報を見ることができます。写真を保存するとき、iPhoneとAndroid 9以前では先に権限を求めます。Android 10以降では必要ありません。</li>
+<li><strong>通知</strong>（Android）：地形のダウンロード中に進行状況を表示するために使用します。</li>
+</ul>
+</div>
+<div class="item"><h2>3. アプリが接続するサービス</h2>
+<p>データのダウンロードには、インターネット接続が必要です。一般的なインターネット接続と同じように、これらのサービスにはIPアドレス（おおよその地域を推定できます）が伝わります。受け取ったデータは、各サービスのプライバシーポリシーに従って取り扱われます。</p>
+<ul>
+<li><strong>Mapterhorn</strong>（地形）：ダウンロードする地形タイルの番号を送信します。番号は、表示中またはダウンロードする地域に対応しています。</li>
+<li><strong>Geoapify</strong>（地図と地名）：地球ページに表示する地図タイルの番号を送信します。地名を調べるときは、その場所（現在地の場合もあります）の緯度・経度を送信します。<a href="https://www.geoapify.com/privacy-policy/">Geoapifyのプライバシーポリシー（英語）</a></li>
+<li><strong>Windy</strong>（ライブカメラ）：表示中の地域の緯度・経度を送信して近くのカメラを検索し、その写真をダウンロードします。カメラを開くと、アプリ内でWindyの再生ページを表示します。このページにはWindyの広告が表示されることがあります。レイヤーメニューの「現地のライブカメラを表示」でオフにできます。<a href="https://account.windy.com/agreements/windy-privacy-policy">Windyのプライバシーポリシー（英語）</a></li>
+<li><strong>Google Play開発者サービス（AR）（ARCore）</strong>（AndroidのARモード）：Googleが提供するサービスで、Googleのプライバシーポリシーが適用されます。Googleは、ARの分析と改善のために、アカウントまたはデバイスの識別子、パフォーマンスと診断のデータ、使用したARの機能を収集します。PeakNameは、カメラの映像や位置情報をGoogleに送信するARCoreの機能を使用していません。<a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=ja">ARCoreでのデータの取り扱い（英語）</a>、<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a></li>
+<li><strong>ARKit</strong>（iPhoneとiPadのARモード）：システムに組み込まれているARの機能です。カメラの映像はデバイス内で処理されます。</li>
+<li><strong>地図アプリと共有</strong>：場所を地図アプリで開いたり、位置を共有したりすると、その場所の緯度・経度が、選んだアプリに渡されます。</li>
+<li><strong>接続の確認</strong>：サブスクリプションのプランを読み込めないときは、スマートフォンがインターネットに接続しているかを確認するため、Google（Android）またはApple（iPhone）の接続確認用のアドレスに接続します。ほかのデータは送信しません。</li>
+</ul>
+</div>
+<div class="item"><h2>4. 広告（無料版）</h2>
+<p>無料版では、画面下部のバナーと、新しい場所でARモードを使うときの動画で、Google AdMobの広告を表示します。広告の表示、効果の分析、不正行為の防止のため、Googleは次のデータを収集します。</p>
+<ul>
+<li>デバイスの識別子（Androidの広告IDなど）。iPhone版はトラッキングの許可を求めないため、iPhoneの広告識別子（IDFA）が広告に渡ることはありません。</li>
+<li>IPアドレス（おおよその地域を推定できます）</li>
+<li>利用状況（アプリの起動、広告の視聴やタップなど）</li>
+<li>診断データ（クラッシュログ、パフォーマンスなど）</li>
+</ul>
+<p>アプリがGPSの位置情報を広告に提供することはありません。Pro版を購入すると、これらの広告は表示されません。</p>
+<p>欧州経済領域、英国、スイスでは、アプリが事前に同意をお願いします。同意の内容は、「アプリについて」ページの「広告のプライバシー設定」からいつでも変更できます。Androidでは、スマートフォンの設定で広告IDをリセットまたは削除することもできます。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a></p>
+</div>
+<div class="item"><h2>5. 購入とストアから提供されるデータ</h2>
+<p>お支払いはGoogle PlayまたはApp Storeが処理し、開発者がお支払い情報（クレジットカード番号など）を受け取ることはありません。アプリは、有効なサブスクリプションがあるか、どのプランかをストアに確認し、結果をスマートフォン内にのみ保存します。</p>
+<p>ストアは開発者に、注文情報（注文番号、日付、金額、デバイスの機種、購入者の国・市区町村・郵便番号など）、統計データ、共有に同意したユーザーのクラッシュレポートを提供します。これらにお客様のお名前やお支払い情報は含まれません。開発者は、払い戻しへの対応、会計処理、アプリの不具合の修正のためにのみ使用します。</p>
+</div>
+<div class="item"><h2>6. 保存期間と削除</h2>
+<ul>
+<li>スマートフォン内のデータは、アプリのデータを消去するか、アプリをアンインストールするまで保存されます。ダウンロードした地形は、地球ページの「オフラインマップ」で削除することもできます。</li>
+<li>撮影した写真はアルバムに保存され、お客様ご自身で管理できます。</li>
+<li>アプリはデータを開発者に送信しません。3～5のサービスとストアが受け取ったデータについては、それぞれのプライバシーポリシーに従ってご請求ください。開発者にご連絡いただくこともできます。</li>
+</ul>
+</div>
+<div class="item"><h2>7. セキュリティ</h2>
+<p>アプリとこれらのサービスとの通信は、すべて暗号化されています（HTTPS）。</p>
+</div>
+<div class="item"><h2>8. 欧州経済領域、英国、スイスのお客様</h2>
+<p>データを取り扱う法的根拠は、ご利用になる機能の提供（位置の表示、地形のダウンロード、地名やライブカメラの検索、サブスクリプションの処理）と、お客様の同意（広告、スマートフォンの権限）です。同意はいつでも撤回できます。</p>
+<p>お客様には、ご自身のデータの開示、訂正、削除、取り扱いの制限を求める権利、取り扱いに異議を申し立てる権利、データの写しを受け取る権利があります。上記のサービス、または開発者にご連絡ください。データの取り扱いが法律に違反していると思われる場合は、お住まいの地域のデータ保護機関に苦情を申し立てることができます。</p>
+</div>
+<div class="item"><h2>9. ポリシーの変更</h2>
+<p>このポリシーを変更したときは、このページに掲載し、発効日を更新します。</p>
+</div>
+<div class="item"><h2>10. お問い合わせ</h2>
+<p>このポリシーについてご不明な点がありましたら、開発者のHong Shao Chen（洪劭辰）までメールでお問い合わせください：<a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="ko" lang="ko">
+<div class="bar"><div class="wrap"><h1>개인정보 처리방침</h1><p class="date">시행일: 2026년 12월 26일</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName은 Hong Shao Chen(洪劭辰)이 배포하는 앱으로, Google Play와 App Store에서 다운로드할 수 있습니다(패키지 이름: com.crabcrab5665.peakname). 이 처리방침은 PeakName이 어떤 데이터를 왜 사용하며 어디로 전송하는지 설명합니다.</p></div>
+<div class="item"><h2>요약</h2>
+<ul>
+<li>계정을 만들 필요가 없습니다. 개발자의 서버는 없으며, 앱은 사용자의 데이터를 개발자에게 전송하지 않습니다.</li>
+<li>카메라 화면은 휴대전화에서만 처리하며 업로드하지 않습니다.</li>
+<li>지형을 다운로드하거나 지명과 실시간 영상을 조회할 때는 지도에 표시된 위치(내 위치일 수도 있음)를 데이터 제공 서비스로 전송합니다.</li>
+<li>무료 버전에는 Google AdMob 광고가 표시됩니다. 앱은 GPS 위치를 광고에 제공하지 않습니다.</li>
+<li>구독 결제는 Google Play 또는 App Store에서 처리하며, 개발자는 결제 정보를 받지 않습니다.</li>
+</ul>
+</div>
+<div class="item"><h2>1. 휴대전화에 저장되는 데이터</h2>
+<p>다음 데이터는 휴대전화에만 저장되며 개발자에게 전송되지 않습니다.</p>
+<ul>
+<li>설정(언어, 단위, 표시할 랜드마크 유형 등)</li>
+<li>마지막으로 본 위치와 길게 누른 장소(사용 도움말을 다시 표시할지 결정하는 데 사용)</li>
+<li>그날 AR 모드를 사용한 장소와 촬영한 사진 수(무료 버전의 제한을 계산하는 데 사용)</li>
+<li>구독 상태와 요금제</li>
+<li>다운로드한 지형과 지도</li>
+</ul>
+<p>휴대전화의 백업(Google 또는 iCloud)이 켜져 있으면 이 데이터가 사용자 본인의 백업에 포함될 수 있습니다.</p>
+</div>
+<div class="item"><h2>2. 권한</h2>
+<p>이 권한들은 허용하지 않아도 앱의 다른 기능을 사용할 수 있으며, 나중에 휴대전화의 설정에서 변경할 수도 있습니다.</p>
+<ul>
+<li><strong>위치</strong>: 지도에 내 위치를 표시하고 그곳에서 보이는 산을 계산하는 데 사용합니다. 계산은 휴대전화에서 이루어집니다. 위치는 앱을 사용하는 동안에만 가져오며, 백그라운드에서는 가져오지 않습니다.</li>
+<li><strong>카메라</strong>: AR 모드에서 카메라 화면 위에 산 이름을 표시하는 데 사용합니다. 화면은 휴대전화에서 실시간으로 처리하며 녹화하거나 업로드하지 않습니다. 촬영 버튼을 누를 때만 사진으로 저장됩니다.</li>
+<li><strong>사진</strong>: 촬영한 사진을 앨범에 저장하는 데 사용합니다. 앨범의 다른 사진은 읽지 않습니다. 사진에는 촬영 위치(위도, 경도, 고도)가 기록되며, 사진을 공유하면 상대방도 이 정보를 볼 수 있습니다. 사진을 저장할 때 iPhone과 Android 9 이하에서는 먼저 권한을 요청합니다. Android 10 이상에서는 권한이 필요하지 않습니다.</li>
+<li><strong>알림</strong>(Android): 지형을 다운로드하는 동안 진행 상황을 표시하는 데 사용합니다.</li>
+</ul>
+</div>
+<div class="item"><h2>3. 앱이 연결하는 서비스</h2>
+<p>데이터를 다운로드하려면 인터넷 연결이 필요합니다. 일반적인 인터넷 연결과 마찬가지로 이 서비스들은 사용자의 IP 주소(대략적인 지역을 추정할 수 있음)를 볼 수 있습니다. 받은 데이터는 각 서비스의 개인정보 처리방침에 따라 처리됩니다.</p>
+<ul>
+<li><strong>Mapterhorn</strong>(지형): 다운로드할 지형 타일의 번호를 전송합니다. 이 번호는 보고 있거나 다운로드하는 지역에 해당합니다.</li>
+<li><strong>Geoapify</strong>(지도와 지명): 지구 페이지에 표시할 지도 타일의 번호를 전송합니다. 지명을 조회할 때는 그 장소(내 위치일 수도 있음)의 위도와 경도를 전송합니다. <a href="https://www.geoapify.com/privacy-policy/">Geoapify 개인정보 처리방침(영어)</a></li>
+<li><strong>Windy</strong>(실시간 영상): 현재 보고 있는 지역의 위도와 경도를 전송해 주변 카메라를 찾고 카메라 사진을 다운로드합니다. 영상을 열면 앱 안에서 Windy의 재생 페이지가 열리며, Windy의 광고가 표시될 수 있습니다. 레이어 메뉴의 ‘현지 실시간 영상 보기’에서 끌 수 있습니다. <a href="https://account.windy.com/agreements/windy-privacy-policy">Windy 개인정보 처리방침(영어)</a></li>
+<li><strong>Google Play AR 서비스(ARCore)</strong>(Android의 AR 모드): Google에서 제공하며 Google 개인정보처리방침이 적용됩니다. Google은 AR을 분석하고 개선하기 위해 계정 또는 기기 식별자, 성능 및 진단 데이터, 사용한 AR 기능을 수집합니다. PeakName은 카메라 화면이나 위치를 Google로 전송하는 ARCore 기능을 사용하지 않습니다. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=ko">ARCore의 데이터 처리 방식(영어)</a>, <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a></li>
+<li><strong>ARKit</strong>(iPhone과 iPad의 AR 모드): 시스템에 내장된 AR 기능입니다. 카메라 화면은 기기에서 처리됩니다.</li>
+<li><strong>지도 앱과 공유</strong>: 장소를 지도 앱에서 열거나 위치를 공유하면 그 장소의 위도와 경도가 선택한 앱으로 전달됩니다.</li>
+<li><strong>연결 확인</strong>: 구독 요금제를 불러올 수 없으면 휴대전화가 인터넷에 연결되어 있는지 확인하기 위해 Google(Android) 또는 Apple(iPhone)의 연결 확인 주소에 접속합니다. 다른 데이터는 전송하지 않습니다.</li>
+</ul>
+</div>
+<div class="item"><h2>4. 광고(무료 버전)</h2>
+<p>무료 버전에서는 화면 아래의 배너와, 새로운 장소에서 AR 모드를 사용할 때의 동영상으로 Google AdMob 광고가 표시됩니다. 광고 표시, 성과 분석, 부정행위 방지를 위해 Google은 다음 데이터를 수집합니다.</p>
+<ul>
+<li>기기 식별자(Android의 광고 ID 등). iPhone 버전은 추적 권한을 요청하지 않으므로 iPhone의 광고 식별자(IDFA)는 광고에 전달되지 않습니다.</li>
+<li>IP 주소(대략적인 지역을 추정할 수 있음)</li>
+<li>사용 기록(앱 실행, 광고 시청 및 클릭 등)</li>
+<li>진단 데이터(비정상 종료 기록, 성능 등)</li>
+</ul>
+<p>앱은 GPS 위치를 광고에 제공하지 않습니다. Pro 버전을 구독하면 이러한 광고가 표시되지 않습니다.</p>
+<p>유럽 경제 지역, 영국, 스위스에서는 앱이 먼저 동의를 구하며, 이후 ‘앱 정보’ 페이지의 ‘광고 개인정보 보호 설정’에서 언제든지 변경할 수 있습니다. Android에서는 휴대전화의 설정에서 광고 ID를 재설정하거나 삭제할 수도 있습니다.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google이 Google 서비스를 사용하는 웹사이트 또는 앱의 정보를 사용하는 방법</a></p>
+</div>
+<div class="item"><h2>5. 구매 및 스토어가 제공하는 데이터</h2>
+<p>결제는 Google Play 또는 App Store에서 처리하며, 개발자는 결제 정보(신용카드 번호 등)를 받지 않습니다. 앱은 현재 유효한 구독이 있는지, 어떤 요금제인지 스토어에 확인하고 그 결과를 휴대전화에만 저장합니다.</p>
+<p>스토어는 개발자에게 주문 정보(주문 번호, 날짜, 금액, 기기 모델, 구매자의 국가·도시·우편번호 등)와 통계, 그리고 공유에 동의한 사용자의 비정상 종료 보고서를 제공합니다. 여기에는 사용자의 이름과 결제 정보가 포함되지 않습니다. 개발자는 이를 환불 처리, 회계, 앱의 문제 해결에만 사용합니다.</p>
+</div>
+<div class="item"><h2>6. 데이터 보관과 삭제</h2>
+<ul>
+<li>휴대전화의 데이터는 앱의 데이터를 지우거나 앱을 제거할 때까지 보관됩니다. 다운로드한 지형은 지구 페이지의 ‘오프라인 지도’에서 삭제할 수도 있습니다.</li>
+<li>촬영한 사진은 앨범에 저장되며 사용자가 직접 관리합니다.</li>
+<li>앱은 데이터를 개발자에게 전송하지 않습니다. 3~5번의 서비스와 스토어가 받은 데이터는 각각의 개인정보 처리방침에 따라 요청해 주세요. 개발자에게 이메일을 보낼 수도 있습니다.</li>
+</ul>
+</div>
+<div class="item"><h2>7. 보안</h2>
+<p>앱과 이 서비스들 사이의 모든 연결은 암호화됩니다(HTTPS).</p>
+</div>
+<div class="item"><h2>8. 유럽 경제 지역, 영국, 스위스의 사용자</h2>
+<p>데이터를 처리하는 법적 근거는 사용자가 이용하는 기능의 제공(위치 표시, 지형 다운로드, 지명과 실시간 영상 조회, 구독 처리)과 사용자의 동의(광고, 휴대전화의 권한)입니다. 동의는 언제든지 철회할 수 있습니다.</p>
+<p>사용자는 자신의 데이터를 열람, 정정, 삭제하고, 처리를 제한하거나 처리에 이의를 제기하며, 데이터의 사본을 받을 권리가 있습니다. 위의 서비스에 요청하거나 개발자에게 이메일을 보낼 수 있습니다. 데이터가 법률에 어긋나게 처리된다고 생각하면 거주 지역의 데이터 보호 기관에 불만을 제기할 수 있습니다.</p>
+</div>
+<div class="item"><h2>9. 처리방침 변경</h2>
+<p>이 처리방침이 변경되면 이 페이지에 게시하고 시행일을 업데이트합니다.</p>
+</div>
+<div class="item"><h2>10. 문의</h2>
+<p>이 처리방침에 대해 궁금한 점이 있으면 개발자 Hong Shao Chen(洪劭辰)에게 이메일을 보내 주세요: <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="zh-CN" lang="zh-CN">
+<div class="bar"><div class="wrap"><h1>隐私政策</h1><p class="date">生效日期：2026 年 12 月 26 日</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName 由 Hong Shao Chen（洪劭辰）发布，可以在 Google Play 和 App Store 下载（软件包名称 com.crabcrab5665.peakname）。本政策说明 PeakName 会用到哪些数据、用来做什么，以及会发送给谁。</p></div>
+<div class="item"><h2>要点</h2>
+<ul>
+<li>不需要注册账号。开发者没有服务器，App 不会把你的数据发送给开发者。</li>
+<li>相机画面只在手机上处理，不会上传。</li>
+<li>下载地形、查询地名和实时画面时，会把地图上的位置（可能就是你的位置）发送给提供数据的服务。</li>
+<li>免费版有 Google AdMob 的广告。App 不会把你的 GPS 位置提供给广告。</li>
+<li>订阅由 Google Play 或 App Store 处理，开发者无法获取你的付款信息。</li>
+</ul>
+</div>
+<div class="item"><h2>1. 保存在手机上的数据</h2>
+<p>下面这些数据只保存在你的手机上，不会发送给开发者：</p>
+<ul>
+<li>设置，例如语言、单位和要显示的地标类型</li>
+<li>上次浏览的位置，以及你长按过的地点（用来决定是否再次显示操作提示）</li>
+<li>当天使用 AR 模式的地点和拍照次数（用来计算免费版的限制）</li>
+<li>订阅的状态和方案</li>
+<li>下载的地形和地图</li>
+</ul>
+<p>如果你开启了手机的备份功能（Google 或 iCloud），这些数据可能会包含在你自己的备份里。</p>
+</div>
+<div class="item"><h2>2. 权限</h2>
+<p>这些权限都可以不允许，App 的其他功能仍然可以使用，之后也可以在手机的设置中更改。</p>
+<ul>
+<li><strong>位置</strong>：在地图上显示你的位置，计算从那里能看到哪些山。计算都在手机上进行。只有在你使用 App 时才会获取位置，不会在后台获取。</li>
+<li><strong>相机</strong>：在 AR 模式下，把山峰名称叠加在相机画面上。画面只在手机上实时处理，不会录像或上传；按下拍照时才会保存成照片。</li>
+<li><strong>照片</strong>：把你拍的照片保存到相册，不会读取相册里的其他照片。照片里会记录拍摄位置（经纬度和海拔），分享照片时对方也能看到。保存照片时，iPhone 和 Android 9 及以下版本会先请求权限，Android 10 及以上版本不需要权限。</li>
+<li><strong>通知</strong>（Android）：下载地形时显示进度。</li>
+</ul>
+</div>
+<div class="item"><h2>3. App 会连接的服务</h2>
+<p>App 需要网络才能下载数据。和任何网络连接一样，这些服务会看到你的 IP 地址（可以推算大致的地区），并按照它们自己的隐私政策处理收到的数据。</p>
+<ul>
+<li><strong>Mapterhorn</strong>（地形）：发送要下载的地形瓦片编号，也就是你浏览或下载的地区。</li>
+<li><strong>Geoapify</strong>（地图和地名）：发送地球页要显示的地图瓦片编号；查询地名时，发送该地点的经纬度，可能就是你的位置。<a href="https://www.geoapify.com/privacy-policy/">Geoapify 的隐私政策（英文）</a></li>
+<li><strong>Windy</strong>（实时画面）：发送当前浏览地区的经纬度，查询附近的摄像头，并下载摄像头的照片。点开后，会在 App 里打开 Windy 的播放网页，其中可能有 Windy 的广告。可以在图层菜单中关闭“查看当地实时画面”。<a href="https://account.windy.com/agreements/windy-privacy-policy">Windy 的隐私政策（英文）</a></li>
+<li><strong>面向 AR 的 Google Play 服务（ARCore）</strong>（Android 的 AR 模式）：由 Google 提供，受 Google 隐私权政策约束。Google 会收集账号或设备的标识符、性能和诊断数据，以及使用了哪些 AR 功能，用来分析和改进 AR。PeakName 没有使用会把相机画面或位置发送给 Google 的 ARCore 功能。<a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=zh-CN">ARCore 如何处理数据（英文）</a>、<a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a></li>
+<li><strong>ARKit</strong>（iPhone 和 iPad 的 AR 模式）：系统内置的 AR 功能，相机画面在设备上处理。</li>
+<li><strong>地图 App 和分享</strong>：你选择用地图 App 打开某个地点，或分享位置时，会把该地点的经纬度交给你选择的 App。</li>
+<li><strong>网络检查</strong>：无法读取订阅方案时，App 会连接 Google（Android）或 Apple（iPhone）的网络检查网址，确认手机是否联网，不会发送其他数据。</li>
+</ul>
+</div>
+<div class="item"><h2>4. 广告（免费版）</h2>
+<p>免费版会显示 Google AdMob 的广告：画面下方的横幅广告，以及换地点使用 AR 模式时的视频广告。为了显示广告、分析效果和防止欺诈，Google 会收集：</p>
+<ul>
+<li>设备的标识符，例如 Android 的广告 ID。iPhone 版不会请求跟踪权限，所以广告无法获取 iPhone 的广告标识符（IDFA）。</li>
+<li>IP 地址（可以推算大致的地区）</li>
+<li>使用记录，例如打开 App、观看和点击广告</li>
+<li>诊断数据，例如崩溃记录和性能</li>
+</ul>
+<p>App 不会把你的 GPS 位置提供给广告。订阅专业版后不会显示这些广告。</p>
+<p>在欧洲经济区、英国和瑞士，App 会先征求你的同意，之后可以随时在“关于”页面的“广告隐私设置”中更改。Android 用户也可以在手机的设置中重置或删除广告 ID。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何利用从使用 Google 服务的网站和应用中收集的信息</a></p>
+</div>
+<div class="item"><h2>5. 购买和应用商店的数据</h2>
+<p>付款由 Google Play 或 App Store 处理，开发者无法获取你的付款信息（例如信用卡号）。App 会向应用商店确认你当前是否有有效的订阅、是哪一个方案，结果只保存在手机上。</p>
+<p>应用商店会向开发者提供订单信息，例如订单编号、日期、金额、设备型号，以及购买者的国家、城市和邮政编码；也会提供统计数据，以及用户同意分享的崩溃报告。这些数据不包含你的姓名和付款信息，开发者只用来处理退款、记账和修复 App 的问题。</p>
+</div>
+<div class="item"><h2>6. 保留和删除</h2>
+<ul>
+<li>手机上的数据会保留到你清除 App 的数据或卸载为止。下载的地形也可以在地球页的“离线地图”中删除。</li>
+<li>你拍的照片保存在相册里，由你自己管理。</li>
+<li>App 不会把数据发送给开发者。第 3～5 节的服务和应用商店收到的数据，请按照它们的隐私政策提出请求，也可以写信给开发者。</li>
+</ul>
+</div>
+<div class="item"><h2>7. 数据安全</h2>
+<p>App 和这些服务之间都使用加密连接（HTTPS）。</p>
+</div>
+<div class="item"><h2>8. 欧洲经济区、英国和瑞士的用户</h2>
+<p>处理数据的法律依据是：提供你使用的功能（显示位置、下载地形、查询地名和实时画面、处理订阅），以及你的同意（广告和手机的权限）。同意可以随时撤回。</p>
+<p>你有权查询、更正、删除你的数据，限制或反对处理，以及获取一份副本。你可以向上面的服务提出，也可以写信给开发者。如果你认为数据的处理不符合法律，可以向当地的数据保护机构投诉。</p>
+</div>
+<div class="item"><h2>9. 政策变更</h2>
+<p>本政策有变更时，会公布在这个网页，并更新生效日期。</p>
+</div>
+<div class="item"><h2>10. 联系方式</h2>
+<p>如果对本政策有任何疑问，请写信给开发者 Hong Shao Chen（洪劭辰）：<a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="de" lang="de">
+<div class="bar"><div class="wrap"><h1>Datenschutzerklärung</h1><p class="date">Gültig ab: 26. Dezember 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName wird von Hong Shao Chen (洪劭辰) veröffentlicht und ist bei Google Play und im App Store erhältlich (Paketname: com.crabcrab5665.peakname). Diese Erklärung beschreibt, welche Daten PeakName verwendet, wofür und wer sie erhält.</p></div>
+<div class="item"><h2>Das Wichtigste</h2>
+<ul>
+<li>Es ist kein Konto nötig. Der Entwickler betreibt keinen Server, und die App sendet deine Daten nie an den Entwickler.</li>
+<li>Das Kamerabild wird nur auf deinem Smartphone verarbeitet und nie hochgeladen.</li>
+<li>Um Gelände zu laden und Ortsnamen oder Live-Webcams abzufragen, sendet die App den Ort auf der Karte (das kann dein Standort sein) an die Dienste, die die Daten bereitstellen.</li>
+<li>Die kostenlose Version zeigt Werbung von Google AdMob. Die App gibt deinen GPS-Standort nicht für Werbung weiter.</li>
+<li>Abos werden über Google Play oder den App Store abgewickelt. Der Entwickler erhält nie deine Zahlungsdaten.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Daten auf deinem Smartphone</h2>
+<p>Die folgenden Daten werden nur auf deinem Smartphone gespeichert und nie an den Entwickler gesendet:</p>
+<ul>
+<li>Einstellungen, zum Beispiel Sprache, Einheiten und welche Arten von Landmarken angezeigt werden</li>
+<li>der zuletzt angezeigte Ort und Orte, auf die du lange gedrückt hast (um zu entscheiden, ob der Tipp zur Bedienung noch einmal erscheint)</li>
+<li>die Orte, an denen du an diesem Tag den AR-Modus verwendet hast, und die Anzahl deiner Fotos (für die Grenzen der kostenlosen Version)</li>
+<li>Status und Art deines Abos</li>
+<li>geladenes Gelände und geladene Karten</li>
+</ul>
+<p>Wenn die Datensicherung deines Smartphones eingeschaltet ist (Google oder iCloud), können diese Daten in deiner eigenen Sicherung enthalten sein.</p>
+</div>
+<div class="item"><h2>2. Berechtigungen</h2>
+<p>Du kannst jede dieser Berechtigungen ablehnen und die anderen Funktionen der App trotzdem nutzen. Du kannst das später auch in den Einstellungen deines Smartphones ändern.</p>
+<ul>
+<li><strong>Standort</strong>: Zeigt deine Position auf der Karte und berechnet, welche Berge du von dort siehst. Die Berechnung erfolgt auf deinem Smartphone. Die App ruft deinen Standort nur ab, während du sie verwendest, nie im Hintergrund.</li>
+<li><strong>Kamera</strong>: Blendet im AR-Modus die Gipfelnamen über dem Kamerabild ein. Das Bild wird in Echtzeit auf deinem Smartphone verarbeitet und weder gefilmt noch hochgeladen. Es wird nur als Foto gespeichert, wenn du auf den Auslöser tippst.</li>
+<li><strong>Fotos</strong>: Speichert deine aufgenommenen Fotos in deinem Album. Die App liest deine anderen Fotos nicht. Jedes Foto enthält den Aufnahmeort (Breitengrad, Längengrad und Höhe). Wenn du ein Foto teilst, kann die andere Person diese Angaben ebenfalls sehen. Zum Speichern von Fotos fragt die App auf dem iPhone und unter Android 9 oder älter zuerst nach der Berechtigung. Ab Android 10 ist keine nötig.</li>
+<li><strong>Benachrichtigungen</strong> (Android): Zeigt den Fortschritt, während Gelände geladen wird.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Dienste, mit denen sich die App verbindet</h2>
+<p>Zum Laden von Daten braucht die App eine Internetverbindung. Wie bei jeder Internetverbindung sehen diese Dienste deine IP-Adresse, die auf deine ungefähre Region schließen lässt. Jeder Dienst verarbeitet die erhaltenen Daten gemäß seiner eigenen Datenschutzerklärung.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (Gelände): Die App sendet die Nummern der Geländekacheln, die geladen werden sollen. Sie entsprechen dem Gebiet, das du ansiehst oder lädst.</li>
+<li><strong>Geoapify</strong> (Karten und Ortsnamen): Die App sendet die Nummern der Kartenkacheln, die auf der Globus-Seite angezeigt werden. Beim Abfragen eines Ortsnamens sendet sie den Breiten- und Längengrad dieses Ortes (das kann dein Standort sein). <a href="https://www.geoapify.com/privacy-policy/">Datenschutzerklärung von Geoapify (Englisch)</a></li>
+<li><strong>Windy</strong> (Live-Webcams): Die App sendet den Breiten- und Längengrad des angezeigten Gebiets, um Webcams in der Nähe zu finden, und lädt ihre Fotos. Beim Öffnen einer Webcam wird die Player-Seite von Windy in der App geladen. Sie kann Werbung von Windy enthalten. Du kannst „Live-Webcams anzeigen“ im Ebenenmenü ausschalten. <a href="https://account.windy.com/agreements/windy-privacy-policy">Datenschutzerklärung von Windy (Englisch)</a></li>
+<li><strong>Google Play-Dienste für AR (ARCore)</strong> (AR-Modus unter Android): Sie werden von Google bereitgestellt und unterliegen der Datenschutzerklärung von Google. Google erhebt Konto- oder Gerätekennungen, Leistungs- und Diagnosedaten sowie die verwendeten AR-Funktionen, um AR zu analysieren und zu verbessern. PeakName verwendet keine ARCore-Funktionen, die Kamerabilder oder deinen Standort an Google senden. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=de">So geht ARCore mit deinen Daten um (Englisch)</a>, <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a></li>
+<li><strong>ARKit</strong> (AR-Modus auf iPhone und iPad): Eine in das System integrierte AR-Funktion. Das Kamerabild wird auf deinem Gerät verarbeitet.</li>
+<li><strong>Karten-Apps und Teilen</strong>: Wenn du einen Ort in einer Karten-App öffnest oder einen Standort teilst, werden Breiten- und Längengrad dieses Ortes an die App übergeben, die du auswählst.</li>
+<li><strong>Verbindungsprüfung</strong>: Wenn die Abos nicht geladen werden können, ruft die App eine Prüfadresse von Google (Android) oder Apple (iPhone) auf, um festzustellen, ob das Smartphone online ist. Dabei werden keine anderen Daten gesendet.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Werbung (kostenlose Version)</h2>
+<p>Die kostenlose Version zeigt Werbung von Google AdMob: ein Banner unten auf dem Bildschirm und ein Video, wenn du den AR-Modus an einem neuen Ort verwendest. Um Werbung anzuzeigen, ihre Wirkung zu messen und Betrug zu verhindern, erhebt Google:</p>
+<ul>
+<li>Gerätekennungen, zum Beispiel die Werbe-ID unter Android. Die iPhone-Version fragt nicht nach der Erlaubnis zum Tracking, deshalb steht die Werbe-ID des iPhones (IDFA) für Werbung nicht zur Verfügung.</li>
+<li>die IP-Adresse, die auf deine ungefähre Region schließen lässt</li>
+<li>Nutzungsdaten, zum Beispiel das Öffnen der App sowie das Ansehen und Antippen von Werbung</li>
+<li>Diagnosedaten, zum Beispiel Absturzberichte und Leistungsdaten</li>
+</ul>
+<p>Die App gibt deinen GPS-Standort nicht für Werbung weiter. Mit Pro siehst du diese Werbung nicht.</p>
+<p>Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz fragt die App zuerst nach deiner Einwilligung. Du kannst sie jederzeit auf der Seite „Info“ unter „Datenschutzeinstellungen für Werbung“ ändern. Unter Android kannst du außerdem die Werbe-ID in den Einstellungen deines Smartphones zurücksetzen oder löschen.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Daten von Websites oder Apps verwendet, auf bzw. in denen Google-Dienste genutzt werden</a></p>
+</div>
+<div class="item"><h2>5. Käufe und Daten der Stores</h2>
+<p>Zahlungen werden über Google Play oder den App Store abgewickelt. Der Entwickler erhält nie deine Zahlungsdaten (zum Beispiel deine Kartennummer). Die App fragt beim Store ab, ob du ein aktives Abo hast und welches, und speichert die Antwort nur auf deinem Smartphone.</p>
+<p>Die Stores stellen dem Entwickler Bestelldaten bereit, zum Beispiel Bestellnummer, Datum, Betrag, Gerätemodell sowie Land, Stadt und Postleitzahl des Käufers. Außerdem erhält der Entwickler Statistiken und Absturzberichte von Nutzern, die dem Teilen zugestimmt haben. Dein Name und deine Zahlungsdaten sind nicht enthalten. Der Entwickler verwendet diese Daten nur für Erstattungen, die Buchhaltung und die Behebung von Fehlern in der App.</p>
+</div>
+<div class="item"><h2>6. Aufbewahrung und Löschung</h2>
+<ul>
+<li>Die Daten auf deinem Smartphone bleiben gespeichert, bis du die Daten der App löschst oder die App deinstallierst. Geladenes Gelände kannst du auch auf der Globus-Seite unter „Offline-Karten“ löschen.</li>
+<li>Deine Fotos liegen in deinem Album, und du verwaltest sie selbst.</li>
+<li>Die App sendet keine Daten an den Entwickler. Bei Daten, die die Dienste und Stores aus den Abschnitten 3 bis 5 erhalten haben, wende dich bitte gemäß deren Datenschutzerklärung an sie. Du kannst auch dem Entwickler schreiben.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Sicherheit</h2>
+<p>Alle Verbindungen zwischen der App und diesen Diensten sind verschlüsselt (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Nutzer im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz</h2>
+<p>Rechtsgrundlagen der Verarbeitung sind die Bereitstellung der Funktionen, die du nutzt (deinen Standort anzeigen, Gelände laden, Ortsnamen und Webcams abfragen, Abos verwalten), und deine Einwilligung (für Werbung und für die Berechtigungen deines Smartphones). Du kannst deine Einwilligung jederzeit widerrufen.</p>
+<p>Du hast das Recht auf Auskunft, Berichtigung und Löschung deiner Daten, auf Einschränkung der Verarbeitung und Widerspruch dagegen sowie auf eine Kopie deiner Daten. Du kannst dich an die oben genannten Dienste wenden oder dem Entwickler schreiben. Wenn du der Ansicht bist, dass deine Daten unrechtmäßig verarbeitet werden, kannst du dich bei der zuständigen Datenschutzbehörde beschweren.</p>
+</div>
+<div class="item"><h2>9. Änderungen dieser Erklärung</h2>
+<p>Wenn sich diese Erklärung ändert, wird die neue Fassung mit einem neuen Gültigkeitsdatum auf dieser Seite veröffentlicht.</p>
+</div>
+<div class="item"><h2>10. Kontakt</h2>
+<p>Wenn du Fragen zu dieser Erklärung hast, schreib bitte an den Entwickler Hong Shao Chen (洪劭辰): <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="fr" lang="fr">
+<div class="bar"><div class="wrap"><h1>Politique de confidentialité</h1><p class="date">Date d'entrée en vigueur : 26 décembre 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName est une application publiée par Hong Shao Chen (洪劭辰) et disponible sur Google Play et l'App Store (nom du package : com.crabcrab5665.peakname). Cette politique explique quelles données PeakName utilise, pourquoi, et qui les reçoit.</p></div>
+<div class="item"><h2>L'essentiel</h2>
+<ul>
+<li>Aucun compte n'est nécessaire. Le développeur n'a pas de serveur, et l'application n'envoie jamais vos données au développeur.</li>
+<li>L'image de l'appareil photo est traitée uniquement sur votre téléphone et n'est jamais envoyée.</li>
+<li>Pour télécharger le relief et rechercher des noms de lieux ou des webcams en direct, l'application envoie la position affichée sur la carte (qui peut être la vôtre) aux services qui fournissent les données.</li>
+<li>La version gratuite affiche des publicités Google AdMob. L'application ne transmet pas votre position GPS pour les publicités.</li>
+<li>Les abonnements sont gérés par Google Play ou l'App Store. Le développeur ne reçoit jamais vos données de paiement.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Données enregistrées sur votre téléphone</h2>
+<p>Les données suivantes sont enregistrées uniquement sur votre téléphone et ne sont jamais envoyées au développeur :</p>
+<ul>
+<li>les paramètres, comme la langue, les unités et les types de repères à afficher</li>
+<li>le dernier lieu affiché et les lieux sur lesquels vous avez appuyé longuement (pour décider s'il faut réafficher le conseil d'utilisation)</li>
+<li>les lieux où vous avez utilisé le mode AR ce jour-là et le nombre de photos que vous avez prises (pour les limites de la version gratuite)</li>
+<li>l'état et la formule de votre abonnement</li>
+<li>le relief et les cartes téléchargés</li>
+</ul>
+<p>Si la sauvegarde de votre téléphone est activée (Google ou iCloud), ces données peuvent être incluses dans votre propre sauvegarde.</p>
+</div>
+<div class="item"><h2>2. Autorisations</h2>
+<p>Vous pouvez refuser chacune de ces autorisations et continuer à utiliser les autres fonctionnalités de l'application. Vous pourrez aussi modifier ce choix plus tard dans les paramètres du téléphone.</p>
+<ul>
+<li><strong>Position</strong> : indique où vous êtes sur la carte et trouve les montagnes visibles depuis cet endroit. Le calcul se fait sur votre téléphone. L'application n'obtient votre position que lorsque vous l'utilisez, jamais en arrière-plan.</li>
+<li><strong>Appareil photo</strong> : affiche les noms des sommets sur l'image de l'appareil photo en mode AR. L'image est traitée en temps réel sur votre téléphone et n'est ni filmée ni envoyée. Elle n'est enregistrée sous forme de photo que lorsque vous appuyez sur le déclencheur.</li>
+<li><strong>Photos</strong> : enregistre dans votre album les photos que vous prenez. L'application ne lit pas vos autres photos. Chaque photo contient le lieu de la prise de vue (latitude, longitude et altitude). Si vous partagez une photo, la personne qui la reçoit peut aussi voir ces informations. Pour enregistrer des photos, l'application demande d'abord l'autorisation sur iPhone et sous Android 9 ou version antérieure. À partir d'Android 10, elle n'est pas nécessaire.</li>
+<li><strong>Notifications</strong> (Android) : affiche la progression pendant le téléchargement du relief.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Services auxquels l'application se connecte</h2>
+<p>L'application a besoin d'une connexion Internet pour télécharger des données. Comme pour toute connexion Internet, ces services voient votre adresse IP, qui peut indiquer votre région approximative. Chaque service traite les données reçues selon sa propre politique de confidentialité.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (relief) : l'application envoie les numéros des tuiles de relief à télécharger, qui correspondent à la zone que vous affichez ou téléchargez.</li>
+<li><strong>Geoapify</strong> (cartes et noms de lieux) : l'application envoie les numéros des tuiles de carte affichées sur la page du globe. Pour rechercher un nom de lieu, elle envoie la latitude et la longitude de ce lieu (qui peut être votre position). <a href="https://www.geoapify.com/privacy-policy/">Politique de confidentialité de Geoapify (en anglais)</a></li>
+<li><strong>Windy</strong> (webcams en direct) : l'application envoie la latitude et la longitude de la zone affichée pour trouver les webcams à proximité, et télécharge leurs photos. Ouvrir une webcam charge la page du lecteur de Windy dans l'application, qui peut afficher des publicités de Windy. Vous pouvez désactiver « Afficher les webcams en direct » dans le menu des calques. <a href="https://account.windy.com/agreements/windy-privacy-policy">Politique de confidentialité de Windy (en anglais)</a></li>
+<li><strong>Services Google Play pour la RA (ARCore)</strong> (mode AR sous Android) : ils sont fournis par Google et régis par les Règles de confidentialité de Google. Google collecte des identifiants de compte ou d'appareil, des données de performances et de diagnostic, ainsi que les fonctionnalités AR utilisées, afin d'analyser et d'améliorer l'AR. PeakName n'utilise pas les fonctionnalités d'ARCore qui envoient à Google les images de l'appareil photo ou votre position. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=fr">Comment ARCore traite vos données (en anglais)</a>, <a href="https://policies.google.com/privacy?hl=fr">Règles de confidentialité de Google</a></li>
+<li><strong>ARKit</strong> (mode AR sur iPhone et iPad) : une fonctionnalité AR intégrée au système. L'image de l'appareil photo est traitée sur votre appareil.</li>
+<li><strong>Applications de cartes et partage</strong> : lorsque vous choisissez d'ouvrir un lieu dans une application de cartes ou de partager une position, la latitude et la longitude de ce lieu sont transmises à l'application que vous choisissez.</li>
+<li><strong>Vérification de la connexion</strong> : si les formules d'abonnement ne peuvent pas être chargées, l'application contacte une adresse de vérification de Google (Android) ou d'Apple (iPhone) pour savoir si le téléphone est en ligne. Aucune autre donnée n'est envoyée.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Publicités (version gratuite)</h2>
+<p>La version gratuite affiche des publicités Google AdMob : une bannière en bas de l'écran, et une vidéo lorsque vous utilisez le mode AR dans un nouveau lieu. Pour diffuser les publicités, mesurer leurs performances et lutter contre la fraude, Google collecte :</p>
+<ul>
+<li>des identifiants d'appareil, comme l'identifiant publicitaire sous Android. La version iPhone ne demande pas l'autorisation de suivi, l'identifiant publicitaire de l'iPhone (IDFA) n'est donc pas accessible aux publicités.</li>
+<li>l'adresse IP, qui peut indiquer votre région approximative</li>
+<li>des données d'utilisation, comme l'ouverture de l'application, le visionnage des publicités et les clics</li>
+<li>des données de diagnostic, comme les rapports de plantage et les performances</li>
+</ul>
+<p>L'application ne transmet pas votre position GPS pour les publicités. Avec Pro, ces publicités ne s'affichent pas.</p>
+<p>Dans l'Espace économique européen, au Royaume-Uni et en Suisse, l'application demande d'abord votre consentement, que vous pouvez modifier à tout moment sur la page « À propos », sous « Confidentialité des publicités ». Sous Android, vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire dans les paramètres du téléphone.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=fr">Comment Google utilise les informations collectées via les sites ou applications qui font appel à ses services</a></p>
+</div>
+<div class="item"><h2>5. Achats et données des boutiques</h2>
+<p>Les paiements sont gérés par Google Play ou l'App Store. Le développeur ne reçoit jamais vos données de paiement (comme votre numéro de carte). L'application demande à la boutique si vous avez un abonnement actif et lequel, et conserve la réponse uniquement sur votre téléphone.</p>
+<p>Les boutiques fournissent au développeur des informations sur les commandes, comme le numéro, la date, le montant, le modèle de l'appareil, ainsi que le pays, la ville et le code postal de l'acheteur. Elles fournissent aussi des statistiques et les rapports de plantage des utilisateurs qui ont accepté de les partager. Votre nom et vos données de paiement n'y figurent pas. Le développeur utilise ces informations uniquement pour gérer les remboursements, tenir la comptabilité et corriger les problèmes de l'application.</p>
+</div>
+<div class="item"><h2>6. Conservation et suppression</h2>
+<ul>
+<li>Les données de votre téléphone sont conservées jusqu'à ce que vous effaciez les données de l'application ou que vous la désinstalliez. Vous pouvez aussi supprimer le relief téléchargé sous « Hors connexion », sur la page du globe.</li>
+<li>Les photos que vous prenez se trouvent dans votre album, et vous les gérez vous-même.</li>
+<li>L'application n'envoie aucune donnée au développeur. Pour les données reçues par les services et les boutiques des sections 3 à 5, adressez votre demande selon leur politique de confidentialité. Vous pouvez aussi écrire au développeur.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Sécurité</h2>
+<p>Toutes les connexions entre l'application et ces services sont chiffrées (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Utilisateurs de l'Espace économique européen, du Royaume-Uni et de la Suisse</h2>
+<p>Les bases légales du traitement sont la fourniture des fonctionnalités que vous utilisez (afficher votre position, télécharger le relief, rechercher des noms de lieux et des webcams, gérer les abonnements) et votre consentement (pour les publicités et les autorisations du téléphone). Vous pouvez retirer votre consentement à tout moment.</p>
+<p>Vous avez le droit d'accéder à vos données, de les rectifier et de les supprimer, de limiter leur traitement ou de vous y opposer, et d'en recevoir une copie. Vous pouvez contacter les services ci-dessus ou écrire au développeur. Si vous estimez que vos données sont traitées de manière illicite, vous pouvez déposer une réclamation auprès de l'autorité de protection des données de votre pays.</p>
+</div>
+<div class="item"><h2>9. Modifications de cette politique</h2>
+<p>Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date d'entrée en vigueur.</p>
+</div>
+<div class="item"><h2>10. Contact</h2>
+<p>Pour toute question sur cette politique, écrivez au développeur, Hong Shao Chen (洪劭辰) : <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="es" lang="es">
+<div class="bar"><div class="wrap"><h1>Política de privacidad</h1><p class="date">Fecha de entrada en vigor: 26 de diciembre de 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName es una aplicación publicada por Hong Shao Chen (洪劭辰) y disponible en Google Play y en el App Store (nombre del paquete: com.crabcrab5665.peakname). Esta política explica qué datos usa PeakName, para qué y quién los recibe.</p></div>
+<div class="item"><h2>Lo más importante</h2>
+<ul>
+<li>No hace falta crear una cuenta. El desarrollador no tiene servidores, y la aplicación nunca envía tus datos al desarrollador.</li>
+<li>La imagen de la cámara se procesa solo en tu teléfono y nunca se sube a Internet.</li>
+<li>Para descargar el terreno y consultar nombres de lugares y webcams en vivo, la aplicación envía la ubicación del mapa (que puede ser la tuya) a los servicios que proporcionan los datos.</li>
+<li>La versión gratuita muestra anuncios de Google AdMob. La aplicación no facilita tu ubicación GPS para los anuncios.</li>
+<li>Las suscripciones se gestionan a través de Google Play o del App Store. El desarrollador nunca recibe tus datos de pago.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Datos guardados en tu teléfono</h2>
+<p>Los siguientes datos se guardan solo en tu teléfono y nunca se envían al desarrollador:</p>
+<ul>
+<li>los ajustes, como el idioma, las unidades y los tipos de puntos de referencia que se muestran</li>
+<li>el último lugar que has visto y los lugares que has mantenido pulsados (para decidir si se vuelve a mostrar el consejo de uso)</li>
+<li>los lugares donde has usado el modo AR ese día y el número de fotos que has tomado (para los límites de la versión gratuita)</li>
+<li>el estado y el plan de tu suscripción</li>
+<li>el terreno y los mapas descargados</li>
+</ul>
+<p>Si la copia de seguridad de tu teléfono está activada (Google o iCloud), estos datos pueden incluirse en tu propia copia.</p>
+</div>
+<div class="item"><h2>2. Permisos</h2>
+<p>Puedes rechazar cualquiera de estos permisos y seguir usando las demás funciones de la aplicación. También puedes cambiarlo más tarde en los ajustes del teléfono.</p>
+<ul>
+<li><strong>Ubicación</strong>: muestra dónde estás en el mapa y calcula qué montañas puedes ver desde allí. El cálculo se hace en tu teléfono. La aplicación obtiene tu ubicación solo mientras la usas, nunca en segundo plano.</li>
+<li><strong>Cámara</strong>: muestra los nombres de las cimas sobre la imagen de la cámara en el modo AR. La imagen se procesa en tiempo real en tu teléfono y no se graba ni se sube a Internet. Solo se guarda como foto cuando pulsas el botón de disparo.</li>
+<li><strong>Fotos</strong>: guarda en tu álbum las fotos que tomas. La aplicación no lee tus otras fotos. Cada foto incluye el lugar donde se tomó (latitud, longitud y altitud). Si compartes una foto, la otra persona también podrá ver estos datos. Para guardar fotos, la aplicación pide primero permiso en el iPhone y en Android 9 o versiones anteriores. A partir de Android 10 no hace falta.</li>
+<li><strong>Notificaciones</strong> (Android): muestra el progreso mientras se descarga el terreno.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Servicios a los que se conecta la aplicación</h2>
+<p>La aplicación necesita conexión a Internet para descargar datos. Como en cualquier conexión a Internet, estos servicios ven tu dirección IP, que puede indicar tu zona aproximada. Cada servicio trata los datos que recibe según su propia política de privacidad.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (terreno): la aplicación envía los números de las teselas de terreno que hay que descargar, que corresponden a la zona que estás viendo o descargando.</li>
+<li><strong>Geoapify</strong> (mapas y nombres de lugares): la aplicación envía los números de las teselas de mapa que se muestran en la página del globo. Al consultar el nombre de un lugar, envía la latitud y la longitud de ese punto (que puede ser tu ubicación). <a href="https://www.geoapify.com/privacy-policy/">Política de privacidad de Geoapify (en inglés)</a></li>
+<li><strong>Windy</strong> (webcams en vivo): la aplicación envía la latitud y la longitud de la zona que estás viendo para buscar webcams cercanas, y descarga sus fotos. Al abrir una webcam se carga la página del reproductor de Windy dentro de la aplicación, que puede mostrar anuncios de Windy. Puedes desactivar “Mostrar webcams en vivo” en el menú de capas. <a href="https://account.windy.com/agreements/windy-privacy-policy">Política de privacidad de Windy (en inglés)</a></li>
+<li><strong>Servicios de Google Play para RA (ARCore)</strong> (modo AR en Android): los proporciona Google y se rigen por la Política de Privacidad de Google. Google recopila identificadores de la cuenta o del dispositivo, datos de rendimiento y diagnóstico, y qué funciones de AR se usan, para analizar y mejorar la AR. PeakName no usa las funciones de ARCore que envían a Google las imágenes de la cámara o tu ubicación. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=es">Cómo trata ARCore tus datos (en inglés)</a>, <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a></li>
+<li><strong>ARKit</strong> (modo AR en iPhone y iPad): una función de AR integrada en el sistema. La imagen de la cámara se procesa en tu dispositivo.</li>
+<li><strong>Aplicaciones de mapas y compartir</strong>: cuando eliges abrir un lugar en una aplicación de mapas o compartir una ubicación, la latitud y la longitud de ese lugar se pasan a la aplicación que elijas.</li>
+<li><strong>Comprobación de la conexión</strong>: si no se pueden cargar los planes de suscripción, la aplicación accede a una dirección de comprobación de Google (Android) o de Apple (iPhone) para saber si el teléfono tiene conexión. No se envía ningún otro dato.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Anuncios (versión gratuita)</h2>
+<p>La versión gratuita muestra anuncios de Google AdMob: un banner en la parte inferior de la pantalla y un vídeo cuando usas el modo AR en un lugar nuevo. Para mostrar anuncios, medir su rendimiento y evitar fraudes, Google recopila:</p>
+<ul>
+<li>identificadores del dispositivo, como el identificador de publicidad de Android. La versión para iPhone no pide permiso de rastreo, así que el identificador de publicidad del iPhone (IDFA) no está disponible para los anuncios.</li>
+<li>la dirección IP, que puede indicar tu zona aproximada</li>
+<li>datos de uso, como abrir la aplicación y ver o tocar anuncios</li>
+<li>datos de diagnóstico, como informes de fallos y de rendimiento</li>
+</ul>
+<p>La aplicación no facilita tu ubicación GPS para los anuncios. Con Pro no se muestran estos anuncios.</p>
+<p>En el Espacio Económico Europeo, el Reino Unido y Suiza, la aplicación te pide primero tu consentimiento, que puedes cambiar en cualquier momento en “Ajustes de privacidad de los anuncios”, en la página “Acerca de”. En Android también puedes restablecer o eliminar el identificador de publicidad en los ajustes del teléfono.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo utiliza Google la información de sitios web o aplicaciones que utilizan sus servicios</a></p>
+</div>
+<div class="item"><h2>5. Compras y datos de las tiendas</h2>
+<p>Los pagos se gestionan a través de Google Play o del App Store. El desarrollador nunca recibe tus datos de pago (como el número de tarjeta). La aplicación consulta a la tienda si tienes una suscripción activa y cuál es tu plan, y guarda la respuesta solo en tu teléfono.</p>
+<p>Las tiendas facilitan al desarrollador información de los pedidos, como el número, la fecha, el importe, el modelo del dispositivo y el país, la ciudad y el código postal del comprador. También facilitan estadísticas e informes de fallos de los usuarios que han aceptado compartirlos. No incluyen tu nombre ni tus datos de pago. El desarrollador los usa solo para gestionar reembolsos, llevar la contabilidad y corregir problemas de la aplicación.</p>
+</div>
+<div class="item"><h2>6. Conservación y eliminación</h2>
+<ul>
+<li>Los datos de tu teléfono se conservan hasta que borras los datos de la aplicación o la desinstalas. También puedes eliminar el terreno descargado en “Sin conexión”, en la página del globo.</li>
+<li>Las fotos que tomas están en tu álbum y las gestionas tú.</li>
+<li>La aplicación no envía datos al desarrollador. Para los datos que reciben los servicios y las tiendas de los apartados 3 a 5, haz tu solicitud según su política de privacidad. También puedes escribir al desarrollador.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Seguridad</h2>
+<p>Todas las conexiones entre la aplicación y estos servicios están cifradas (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Usuarios del Espacio Económico Europeo, el Reino Unido y Suiza</h2>
+<p>Las bases jurídicas del tratamiento son la prestación de las funciones que usas (mostrar tu ubicación, descargar el terreno, consultar nombres de lugares y webcams y gestionar las suscripciones) y tu consentimiento (para los anuncios y los permisos del teléfono). Puedes retirar tu consentimiento en cualquier momento.</p>
+<p>Tienes derecho a acceder a tus datos, rectificarlos y suprimirlos, a limitar su tratamiento u oponerte a él, y a recibir una copia. Puedes dirigirte a los servicios anteriores o escribir al desarrollador. Si crees que tus datos se tratan de forma ilícita, puedes presentar una reclamación ante la autoridad de protección de datos de tu país.</p>
+</div>
+<div class="item"><h2>9. Cambios en esta política</h2>
+<p>Si esta política cambia, la nueva versión se publicará en esta página con una nueva fecha de entrada en vigor.</p>
+</div>
+<div class="item"><h2>10. Contacto</h2>
+<p>Si tienes alguna pregunta sobre esta política, escribe al desarrollador, Hong Shao Chen (洪劭辰): <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="it" lang="it">
+<div class="bar"><div class="wrap"><h1>Informativa sulla privacy</h1><p class="date">Data di entrata in vigore: 26 dicembre 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName è un'app pubblicata da Hong Shao Chen (洪劭辰) e disponibile su Google Play e App Store (nome del pacchetto: com.crabcrab5665.peakname). Questa informativa spiega quali dati usa PeakName, a quale scopo e chi li riceve.</p></div>
+<div class="item"><h2>In breve</h2>
+<ul>
+<li>Non serve un account. Lo sviluppatore non ha un server e l'app non invia mai i tuoi dati allo sviluppatore.</li>
+<li>L'immagine della fotocamera viene elaborata solo sul telefono e non viene mai caricata online.</li>
+<li>Per scaricare il terreno e cercare nomi di luoghi e webcam in diretta, l'app invia la posizione sulla mappa (che può essere la tua) ai servizi che forniscono i dati.</li>
+<li>La versione gratuita mostra annunci di Google AdMob. L'app non fornisce la tua posizione GPS per gli annunci.</li>
+<li>Gli abbonamenti sono gestiti da Google Play o da App Store. Lo sviluppatore non riceve mai i tuoi dati di pagamento.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Dati salvati sul telefono</h2>
+<p>I dati seguenti vengono salvati solo sul telefono e non vengono mai inviati allo sviluppatore:</p>
+<ul>
+<li>le impostazioni, come la lingua, le unità e i tipi di punti di riferimento da mostrare</li>
+<li>l'ultimo luogo visualizzato e i luoghi su cui hai tenuto premuto (per decidere se mostrare di nuovo il suggerimento)</li>
+<li>i luoghi in cui hai usato la modalità AR quel giorno e il numero di foto scattate (per i limiti della versione gratuita)</li>
+<li>lo stato e il piano dell'abbonamento</li>
+<li>il terreno e le mappe scaricati</li>
+</ul>
+<p>Se il backup del telefono è attivo (Google o iCloud), questi dati possono essere inclusi nel tuo backup.</p>
+</div>
+<div class="item"><h2>2. Autorizzazioni</h2>
+<p>Puoi rifiutare ciascuna di queste autorizzazioni e continuare a usare le altre funzioni dell'app. Puoi anche cambiare la scelta più tardi nelle impostazioni del telefono.</p>
+<ul>
+<li><strong>Posizione</strong>: mostra dove sei sulla mappa e trova le montagne che puoi vedere da lì. Il calcolo avviene sul telefono. L'app rileva la tua posizione solo mentre la usi, mai in background.</li>
+<li><strong>Fotocamera</strong>: in modalità AR mostra i nomi delle cime sopra l'immagine della fotocamera. L'immagine viene elaborata in tempo reale sul telefono e non viene filmata né caricata online. Viene salvata come foto solo quando premi il pulsante di scatto.</li>
+<li><strong>Foto</strong>: salva nel tuo album le foto che scatti. L'app non legge le altre foto. Ogni foto contiene il luogo dello scatto (latitudine, longitudine e altitudine). Se condividi una foto, anche l'altra persona può vedere questi dati. Per salvare le foto, l'app chiede prima l'autorizzazione su iPhone e su Android 9 o versioni precedenti. Da Android 10 in poi non serve.</li>
+<li><strong>Notifiche</strong> (Android): mostra l'avanzamento mentre il terreno viene scaricato.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Servizi a cui si collega l'app</h2>
+<p>L'app ha bisogno di una connessione a Internet per scaricare i dati. Come per qualsiasi connessione a Internet, questi servizi vedono il tuo indirizzo IP, che può indicare la tua zona approssimativa. Ogni servizio tratta i dati che riceve secondo la propria informativa sulla privacy.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (terreno): l'app invia i numeri dei riquadri di terreno da scaricare, che corrispondono all'area che stai guardando o scaricando.</li>
+<li><strong>Geoapify</strong> (mappe e nomi di luoghi): l'app invia i numeri dei riquadri di mappa mostrati nella pagina del globo. Quando cerca il nome di un luogo, invia la latitudine e la longitudine di quel punto (che può essere la tua posizione). <a href="https://www.geoapify.com/privacy-policy/">Informativa sulla privacy di Geoapify (in inglese)</a></li>
+<li><strong>Windy</strong> (webcam in diretta): l'app invia la latitudine e la longitudine dell'area che stai guardando per trovare le webcam vicine e ne scarica le foto. Quando apri una webcam, nell'app viene caricata la pagina del player di Windy, che può mostrare annunci di Windy. Puoi disattivare “Mostra webcam in diretta” nel menu dei livelli. <a href="https://account.windy.com/agreements/windy-privacy-policy">Informativa sulla privacy di Windy (in inglese)</a></li>
+<li><strong>Google Play Services per AR (ARCore)</strong> (modalità AR su Android): sono forniti da Google e regolati dalle Norme sulla privacy di Google. Google raccoglie identificatori dell'account o del dispositivo, dati su prestazioni e diagnostica e quali funzioni AR vengono usate, per analizzare e migliorare l'AR. PeakName non usa le funzioni di ARCore che inviano a Google le immagini della fotocamera o la tua posizione. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=it">Come ARCore gestisce i tuoi dati (in inglese)</a>, <a href="https://policies.google.com/privacy?hl=it">Norme sulla privacy di Google</a></li>
+<li><strong>ARKit</strong> (modalità AR su iPhone e iPad): una funzione AR integrata nel sistema. L'immagine della fotocamera viene elaborata sul dispositivo.</li>
+<li><strong>App di mappe e condivisione</strong>: quando scegli di aprire un luogo in un'app di mappe o di condividere una posizione, la latitudine e la longitudine di quel luogo vengono passate all'app che scegli.</li>
+<li><strong>Verifica della connessione</strong>: se i piani di abbonamento non possono essere caricati, l'app contatta un indirizzo di verifica di Google (Android) o di Apple (iPhone) per sapere se il telefono è online. Non viene inviato nessun altro dato.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Annunci (versione gratuita)</h2>
+<p>La versione gratuita mostra annunci di Google AdMob: un banner nella parte inferiore dello schermo e un video quando usi la modalità AR in un nuovo luogo. Per mostrare gli annunci, misurarne il rendimento e prevenire le frodi, Google raccoglie:</p>
+<ul>
+<li>identificatori del dispositivo, come l'ID pubblicità di Android. La versione per iPhone non chiede l'autorizzazione al tracciamento, quindi l'identificatore pubblicitario dell'iPhone (IDFA) non è disponibile per gli annunci.</li>
+<li>l'indirizzo IP, che può indicare la tua zona approssimativa</li>
+<li>dati di utilizzo, come l'apertura dell'app e la visione o il tocco degli annunci</li>
+<li>dati diagnostici, come i rapporti sugli arresti anomali e sulle prestazioni</li>
+</ul>
+<p>L'app non fornisce la tua posizione GPS per gli annunci. Con Pro questi annunci non vengono mostrati.</p>
+<p>Nello Spazio economico europeo, nel Regno Unito e in Svizzera l'app chiede prima il tuo consenso, che puoi modificare in qualsiasi momento in “Impostazioni sulla privacy degli annunci”, nella pagina “Informazioni”. Su Android puoi anche reimpostare o eliminare l'ID pubblicità nelle impostazioni del telefono.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=it">Modalità di utilizzo da parte di Google delle informazioni fornite da app o siti che usano i suoi servizi</a></p>
+</div>
+<div class="item"><h2>5. Acquisti e dati degli store</h2>
+<p>I pagamenti sono gestiti da Google Play o da App Store. Lo sviluppatore non riceve mai i tuoi dati di pagamento (come il numero della carta). L'app chiede allo store se hai un abbonamento attivo e quale piano è, e conserva la risposta solo sul telefono.</p>
+<p>Gli store forniscono allo sviluppatore informazioni sugli ordini, come numero, data, importo, modello del dispositivo e Paese, città e codice postale dell'acquirente. Forniscono anche statistiche e i rapporti sugli arresti anomali degli utenti che hanno accettato di condividerli. Non sono inclusi il tuo nome e i tuoi dati di pagamento. Lo sviluppatore usa queste informazioni solo per gestire i rimborsi, tenere la contabilità e correggere i problemi dell'app.</p>
+</div>
+<div class="item"><h2>6. Conservazione ed eliminazione</h2>
+<ul>
+<li>I dati sul telefono vengono conservati finché non cancelli i dati dell'app o la disinstalli. Puoi anche eliminare il terreno scaricato in “Mappe offline”, nella pagina del globo.</li>
+<li>Le foto che scatti sono nel tuo album e le gestisci tu.</li>
+<li>L'app non invia dati allo sviluppatore. Per i dati ricevuti dai servizi e dagli store delle sezioni da 3 a 5, fai richiesta secondo la loro informativa sulla privacy. Puoi anche scrivere allo sviluppatore.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Sicurezza</h2>
+<p>Tutte le connessioni tra l'app e questi servizi sono crittografate (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Utenti dello Spazio economico europeo, del Regno Unito e della Svizzera</h2>
+<p>Le basi giuridiche del trattamento sono la fornitura delle funzioni che usi (mostrare la tua posizione, scaricare il terreno, cercare nomi di luoghi e webcam, gestire gli abbonamenti) e il tuo consenso (per gli annunci e le autorizzazioni del telefono). Puoi revocare il consenso in qualsiasi momento.</p>
+<p>Hai il diritto di accedere ai tuoi dati, di rettificarli e cancellarli, di limitarne il trattamento o di opporti, e di riceverne una copia. Puoi rivolgerti ai servizi indicati sopra o scrivere allo sviluppatore. Se ritieni che i tuoi dati siano trattati in modo illecito, puoi presentare un reclamo all'autorità per la protezione dei dati del tuo Paese.</p>
+</div>
+<div class="item"><h2>9. Modifiche a questa informativa</h2>
+<p>Se questa informativa cambia, la nuova versione sarà pubblicata in questa pagina con una nuova data di entrata in vigore.</p>
+</div>
+<div class="item"><h2>10. Contatti</h2>
+<p>Se hai domande su questa informativa, scrivi allo sviluppatore, Hong Shao Chen (洪劭辰): <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+<section id="id" lang="id">
+<div class="bar"><div class="wrap"><h1>Kebijakan Privasi</h1><p class="date">Berlaku mulai: 26 Desember 2026</p></div></div>
+<div class="wrap">
+<div class="item intro"><p>PeakName diterbitkan oleh Hong Shao Chen (洪劭辰) dan tersedia di Google Play dan App Store (nama paket: com.crabcrab5665.peakname). Kebijakan ini menjelaskan data apa yang dipakai PeakName, untuk apa, dan siapa yang menerimanya.</p></div>
+<div class="item"><h2>Ringkasan</h2>
+<ul>
+<li>Tidak perlu akun. Pengembang tidak memiliki server, dan aplikasi tidak pernah mengirim data Anda ke pengembang.</li>
+<li>Tampilan kamera hanya diproses di ponsel Anda dan tidak pernah diunggah.</li>
+<li>Untuk mengunduh medan serta mencari nama tempat dan webcam live, aplikasi mengirim lokasi di peta (yang mungkin merupakan lokasi Anda) ke layanan penyedia data.</li>
+<li>Versi gratis menampilkan iklan Google AdMob. Aplikasi tidak memberikan lokasi GPS Anda untuk iklan.</li>
+<li>Langganan ditangani oleh Google Play atau App Store. Pengembang tidak pernah menerima data pembayaran Anda.</li>
+</ul>
+</div>
+<div class="item"><h2>1. Data yang disimpan di ponsel Anda</h2>
+<p>Data berikut hanya disimpan di ponsel Anda dan tidak pernah dikirim ke pengembang:</p>
+<ul>
+<li>Pengaturan, seperti bahasa, satuan, dan jenis landmark yang ditampilkan</li>
+<li>Tempat terakhir yang Anda lihat, dan tempat yang pernah Anda tekan lama (untuk menentukan apakah petunjuk perlu ditampilkan lagi)</li>
+<li>Tempat Anda memakai mode AR pada hari itu dan jumlah foto yang Anda ambil (untuk batas versi gratis)</li>
+<li>Status dan paket langganan Anda</li>
+<li>Medan dan peta yang diunduh</li>
+</ul>
+<p>Jika pencadangan ponsel Anda aktif (Google atau iCloud), data ini mungkin ikut tersimpan di cadangan Anda sendiri.</p>
+</div>
+<div class="item"><h2>2. Izin</h2>
+<p>Anda bisa menolak izin mana pun dan tetap memakai fitur lain di aplikasi. Anda juga bisa mengubahnya nanti di pengaturan ponsel.</p>
+<ul>
+<li><strong>Lokasi</strong>: Menampilkan posisi Anda di peta dan mencari gunung yang terlihat dari sana. Penghitungan dilakukan di ponsel Anda. Aplikasi mengambil lokasi hanya saat Anda memakainya, tidak pernah di latar belakang.</li>
+<li><strong>Kamera</strong>: Menampilkan nama puncak di atas tampilan kamera dalam mode AR. Tampilan kamera diproses secara real time di ponsel Anda, tidak direkam dan tidak diunggah. Tampilan hanya disimpan sebagai foto saat Anda menekan tombol rana.</li>
+<li><strong>Foto</strong>: Menyimpan foto yang Anda ambil ke album. Aplikasi tidak membaca foto Anda yang lain. Setiap foto memuat lokasi pengambilannya (lintang, bujur, dan ketinggian). Jika Anda membagikan foto, penerimanya juga bisa melihat informasi ini. Untuk menyimpan foto, aplikasi meminta izin terlebih dahulu di iPhone dan di Android 9 atau yang lebih lama. Mulai Android 10, izin tidak diperlukan.</li>
+<li><strong>Notifikasi</strong> (Android): Menampilkan progres saat medan diunduh.</li>
+</ul>
+</div>
+<div class="item"><h2>3. Layanan yang dihubungi aplikasi</h2>
+<p>Aplikasi memerlukan koneksi internet untuk mengunduh data. Seperti koneksi internet pada umumnya, layanan ini bisa melihat alamat IP Anda, yang dapat menunjukkan perkiraan wilayah Anda. Setiap layanan mengolah data yang diterimanya sesuai kebijakan privasinya masing-masing.</p>
+<ul>
+<li><strong>Mapterhorn</strong> (medan): Aplikasi mengirim nomor petak medan yang akan diunduh, yaitu area yang sedang Anda lihat atau unduh.</li>
+<li><strong>Geoapify</strong> (peta dan nama tempat): Aplikasi mengirim nomor petak peta yang ditampilkan di halaman bola dunia. Saat mencari nama tempat, aplikasi mengirim lintang dan bujur tempat itu (yang mungkin merupakan lokasi Anda). <a href="https://www.geoapify.com/privacy-policy/">Kebijakan privasi Geoapify (bahasa Inggris)</a></li>
+<li><strong>Windy</strong> (webcam live): Aplikasi mengirim lintang dan bujur area yang sedang Anda lihat untuk mencari webcam terdekat, dan mengunduh fotonya. Membuka webcam akan memuat halaman pemutar Windy di dalam aplikasi, yang mungkin menampilkan iklan dari Windy. Anda bisa menonaktifkan “Tampilkan webcam live” di menu lapisan. <a href="https://account.windy.com/agreements/windy-privacy-policy">Kebijakan privasi Windy (bahasa Inggris)</a></li>
+<li><strong>Layanan Google Play untuk AR (ARCore)</strong> (mode AR di Android): Disediakan oleh Google dan diatur oleh Kebijakan Privasi Google. Google mengumpulkan pengenal akun atau perangkat, data performa dan diagnostik, serta fitur AR yang dipakai, untuk menganalisis dan meningkatkan AR. PeakName tidak memakai fitur ARCore yang mengirim gambar kamera atau lokasi Anda ke Google. <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data&amp;hl=id">Cara ARCore menangani data Anda (bahasa Inggris)</a>, <a href="https://policies.google.com/privacy?hl=id">Kebijakan Privasi Google</a></li>
+<li><strong>ARKit</strong> (mode AR di iPhone dan iPad): Fitur AR bawaan sistem. Tampilan kamera diproses di perangkat Anda.</li>
+<li><strong>Aplikasi peta dan berbagi</strong>: Saat Anda memilih membuka tempat di aplikasi peta atau membagikan lokasi, lintang dan bujur tempat itu diteruskan ke aplikasi yang Anda pilih.</li>
+<li><strong>Pemeriksaan koneksi</strong>: Jika paket langganan tidak bisa dimuat, aplikasi menghubungi alamat pemeriksaan milik Google (Android) atau Apple (iPhone) untuk mengetahui apakah ponsel sedang online. Tidak ada data lain yang dikirim.</li>
+</ul>
+</div>
+<div class="item"><h2>4. Iklan (versi gratis)</h2>
+<p>Versi gratis menampilkan iklan Google AdMob: banner di bagian bawah layar, dan video saat Anda memakai mode AR di tempat baru. Untuk menampilkan iklan, mengukur kinerjanya, dan mencegah penipuan, Google mengumpulkan:</p>
+<ul>
+<li>Pengenal perangkat, seperti ID iklan di Android. Versi iPhone tidak meminta izin pelacakan, sehingga pengenal iklan iPhone (IDFA) tidak tersedia untuk iklan.</li>
+<li>Alamat IP, yang dapat menunjukkan perkiraan wilayah Anda</li>
+<li>Data penggunaan, seperti membuka aplikasi serta menonton atau mengetuk iklan</li>
+<li>Data diagnostik, seperti log error dan performa</li>
+</ul>
+<p>Aplikasi tidak memberikan lokasi GPS Anda untuk iklan. Pengguna Pro tidak melihat iklan ini.</p>
+<p>Di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss, aplikasi meminta persetujuan Anda terlebih dahulu, dan Anda bisa mengubahnya kapan saja di “Pengaturan privasi iklan” pada halaman “Tentang”. Di Android, Anda juga bisa menyetel ulang atau menghapus ID iklan di pengaturan ponsel.</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=id">Cara Google menggunakan informasi dari situs atau aplikasi yang menggunakan layanannya</a></p>
+</div>
+<div class="item"><h2>5. Pembelian dan data dari toko aplikasi</h2>
+<p>Pembayaran ditangani oleh Google Play atau App Store. Pengembang tidak pernah menerima data pembayaran Anda (seperti nomor kartu). Aplikasi menanyakan ke toko apakah Anda memiliki langganan aktif dan paket apa, lalu menyimpan jawabannya hanya di ponsel Anda.</p>
+<p>Toko aplikasi memberikan informasi pesanan kepada pengembang, seperti nomor pesanan, tanggal, jumlah pembayaran, model perangkat, serta negara, kota, dan kode pos pembeli. Toko juga memberikan statistik dan laporan error dari pengguna yang setuju membagikannya. Nama dan data pembayaran Anda tidak termasuk di dalamnya. Pengembang hanya memakainya untuk menangani pengembalian dana, pembukuan, dan memperbaiki masalah aplikasi.</p>
+</div>
+<div class="item"><h2>6. Penyimpanan dan penghapusan data</h2>
+<ul>
+<li>Data di ponsel Anda disimpan sampai Anda menghapus data aplikasi atau mencopot pemasangan aplikasi. Anda juga bisa menghapus medan yang diunduh di “Peta offline” pada halaman bola dunia.</li>
+<li>Foto yang Anda ambil ada di album Anda, dan Anda mengelolanya sendiri.</li>
+<li>Aplikasi tidak mengirim data ke pengembang. Untuk data yang diterima oleh layanan dan toko di bagian 3 sampai 5, ajukan permintaan sesuai kebijakan privasi mereka. Anda juga bisa menulis kepada pengembang.</li>
+</ul>
+</div>
+<div class="item"><h2>7. Keamanan</h2>
+<p>Semua koneksi antara aplikasi dan layanan ini dienkripsi (HTTPS).</p>
+</div>
+<div class="item"><h2>8. Pengguna di Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss</h2>
+<p>Dasar hukum pemrosesan data adalah penyediaan fitur yang Anda pakai (menampilkan lokasi Anda, mengunduh medan, mencari nama tempat dan webcam, serta mengelola langganan) dan persetujuan Anda (untuk iklan dan izin ponsel). Anda bisa menarik persetujuan kapan saja.</p>
+<p>Anda berhak mengakses, memperbaiki, dan menghapus data Anda, membatasi atau menolak pemrosesannya, serta menerima salinannya. Anda bisa menghubungi layanan di atas atau menulis kepada pengembang. Jika Anda yakin data Anda diproses secara melanggar hukum, Anda bisa mengajukan keluhan ke otoritas perlindungan data di negara Anda.</p>
+</div>
+<div class="item"><h2>9. Perubahan kebijakan ini</h2>
+<p>Jika kebijakan ini berubah, versi barunya akan diterbitkan di halaman ini dengan tanggal berlaku yang baru.</p>
+</div>
+<div class="item"><h2>10. Kontak</h2>
+<p>Jika ada pertanyaan tentang kebijakan ini, silakan tulis kepada pengembang, Hong Shao Chen (洪劭辰): <a href="mailto:crabcrab5665@gmail.com">crabcrab5665@gmail.com</a></p>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  var root = document.documentElement, menu = document.getElementById('lang');
+  function title() {
+    var h1 = document.querySelector('section[lang="' + root.lang + '"] h1');
+    document.title = 'PeakName - ' + h1.textContent;
+  }
+  menu.value = root.lang;
+  title();
+  menu.addEventListener('change', function () {
+    window.showLanguage(menu.value);
+    title();
+    // 網址跟著改，複製給別人時會是同一種語言
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '?lang=' + menu.value);
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
 </body>
-
 </html>
