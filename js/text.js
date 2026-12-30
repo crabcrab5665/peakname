@@ -96,6 +96,8 @@ var TEXT = {
       "OpenCC 開放中文轉換 (Apache License 2.0)",
       "Noto Sans 字型 © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "聯絡我們",
+    "contact": "使用上有問題或建議，歡迎寫信給我們：",
     "priv": "隱私權政策",
     "dirs": [
       "北",
@@ -202,6 +204,8 @@ var TEXT = {
       "OpenCC, Chinese character conversion (Apache License 2.0)",
       "Noto Sans fonts © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Contact us",
+    "contact": "Questions or suggestions? Email us at:",
     "priv": "Privacy policy",
     "dirs": [
       "N",
@@ -308,6 +312,8 @@ var TEXT = {
       "OpenCC 中国語の字体変換（Apache License 2.0）",
       "Noto Sansフォント © Google（SIL Open Font License 1.1）"
     ],
+    "contactT": "お問い合わせ",
+    "contact": "ご質問やご意見は、こちらまでメールでお寄せください。",
     "priv": "プライバシーポリシー",
     "dirs": [
       "北",
@@ -414,6 +420,8 @@ var TEXT = {
       "OpenCC 중국어 간체/번체 변환(Apache License 2.0)",
       "Noto Sans 글꼴 © Google(SIL Open Font License 1.1)"
     ],
+    "contactT": "문의하기",
+    "contact": "궁금한 점이나 제안이 있으면 이메일을 보내 주세요.",
     "priv": "개인정보 처리방침",
     "dirs": [
       "북",
@@ -520,6 +528,8 @@ var TEXT = {
       "OpenCC 开放中文转换 (Apache License 2.0)",
       "Noto Sans 字体 © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "联系我们",
+    "contact": "使用中有问题或建议，欢迎写信给我们：",
     "priv": "隐私政策",
     "dirs": [
       "北",
@@ -626,6 +636,8 @@ var TEXT = {
       "OpenCC, Umwandlung chinesischer Schriftzeichen (Apache License 2.0)",
       "Schriftarten Noto Sans © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Kontakt",
+    "contact": "Fragen oder Vorschläge? Schreib uns eine E-Mail:",
     "priv": "Datenschutzerklärung",
     "dirs": [
       "N",
@@ -732,6 +744,8 @@ var TEXT = {
       "OpenCC, conversion des caractères chinois (Apache License 2.0)",
       "Polices Noto Sans © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Nous contacter",
+    "contact": "Une question ou une suggestion ? Écrivez-nous :",
     "priv": "Politique de confidentialité",
     "dirs": [
       "N",
@@ -838,6 +852,8 @@ var TEXT = {
       "OpenCC, conversión de caracteres chinos (Apache License 2.0)",
       "Fuentes Noto Sans © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Contacto",
+    "contact": "¿Tienes preguntas o sugerencias? Escríbenos:",
     "priv": "Política de privacidad",
     "dirs": [
       "N",
@@ -944,6 +960,8 @@ var TEXT = {
       "OpenCC, conversione dei caratteri cinesi (Apache License 2.0)",
       "Font Noto Sans © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Contattaci",
+    "contact": "Hai domande o suggerimenti? Scrivici:",
     "priv": "Informativa sulla privacy",
     "dirs": [
       "N",
@@ -1050,6 +1068,8 @@ var TEXT = {
       "OpenCC, konversi aksara Tionghoa (Apache License 2.0)",
       "Font Noto Sans © Google (SIL Open Font License 1.1)"
     ],
+    "contactT": "Hubungi kami",
+    "contact": "Ada pertanyaan atau saran? Kirim email kepada kami:",
     "priv": "Kebijakan privasi",
     "dirs": [
       "U",
