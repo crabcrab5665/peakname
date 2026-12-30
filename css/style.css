@@ -125,6 +125,8 @@ h2 { font-size: clamp(27px, 3.2vw, 38px); font-weight: 800; line-height: 1.28; }
 .src p { margin-top: 14px; }
 footer { padding-bottom: calc(48px + env(safe-area-inset-bottom)); font-size: 16px; }
 footer a { display: inline-block; padding: 10px 0; }
+footer h2 { font-size: 20px; font-weight: 700; }
+footer p { margin-bottom: 8px; }
 
 @media (max-width: 860px) {
   .say, .ground .in, .pro .in, .src { grid-template-columns: minmax(0, 1fr); }
