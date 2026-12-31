@@ -39,14 +39,14 @@ var AR_PHOTO = {
    左邊是使用者系統的語言，右邊是 js/places 裡的檔名。按鈕也照這個順序排列。
    之後在頁面上換語言，山脈不會跟著換 */
 var HOME = {
-  'zh-TW': 'taiwan',
   'en': 'usa',
-  'ja': 'japan',
-  'ko': 'korea',
-  'zh-CN': 'china',
   'de': 'switzerland',
   'fr': 'france',
   'es': 'spain',
   'it': 'italy',
+  'ja': 'japan',
+  'ko': 'korea',
+  'zh-TW': 'taiwan',
+  'zh-CN': 'china',
   'id': 'indonesia'
 };

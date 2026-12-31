@@ -56,7 +56,7 @@
   (function (stops, n) {
     for (var i = 0; i < n; i++) { var t = i / (n - 1) * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(t)), f = t - k; SKIN.push('rgb(' + stops[k].map(function (v, c) { return Math.round(v + (stops[k + 1][c] - v) * f); }).join() + ')'); }
   })([[74, 9, 6], [104, 14, 7], [148, 24, 9], [186, 40, 11], [214, 68, 18], [234, 104, 36], [243, 144, 68], [244, 184, 120], [226, 212, 178]], 22);
-  var PLACES = window.PLACES = {}, pano = $('pano'), view = $('view'), ctx = view.getContext('2d'), place = null, picked = null, az = 0, ppd = 20, W = 0, H = 0, base = 0, spin = 0, built = 0, feet = false;
+  var PLACES = window.PLACES = {}, pano = $('pano'), view = $('view'), ctx = view.getContext('2d'), place = null, picked = null, az = 0, ppd = 20, want = 0, W = 0, H = 0, base = 0, spin = 0, built = 0, feet = false;
   function turn(a) { return ((a + 180) % 360 + 360) % 360 - 180; }   // 轉成 -180 ~ 180
   function prepare(id) {
     var d = PLACES[id];
@@ -83,18 +83,38 @@
     add(box, 'strong', d[0]); [height(d[4]), far(d[3]), T.dirs[Math.round(d[1] / 45) % 8]].forEach(function (s) { add(box, 'span', s); box.appendChild(document.createTextNode(' ')); });
   }
   function choose(m) { if (picked) picked.e.setAttribute('aria-pressed', 'false'); picked = m; m.e.setAttribute('aria-pressed', 'true'); tell(); }
-  function build() {   // 重要的山先放，太擠的不放
-    var box = $('names'), old = picked && picked.d, font = getComputedStyle(pano).fontFamily; box.textContent = ''; place.marks = []; picked = null;
-    place.p.forEach(function (d) {
-      var y = base - d[2] * ppd, m = { d: d, x: d[1] * ppd, y: y, row: Math.min(y - 26, base - place.row[Math.round(d[1] / STEP) % place.row.length] * ppd - 30) };
-      ctx.font = '15px ' + font; m.len = ctx.measureText(d[0]).width; ctx.font = '12px ' + font; m.len = (m.len + 31 + ctx.measureText(height(d[4])).width) * .71;
-      m.row = Math.min(y - 20, Math.max(m.row, m.len + 22));   // 長的山名不要超出上緣
-      if (place.marks.some(function (o) { return clash(o, m); })) return;
+  // 決定要放哪些山名：重要的山先放，太擠的不放。strict：上緣放不下的也不放
+  function pick(lens, strict) {
+    var out = [];
+    place.p.forEach(function (d, i) {
+      var y = base - d[2] * ppd, m = { d: d, y: y, len: lens[i], row: Math.min(y - 18, base - place.row[Math.round(d[1] / STEP) % place.row.length] * ppd - 22) };
+      m.row = Math.min(y - 12, Math.max(m.row, m.len + 30)); m.over = m.len + 24 - y;   // over：標籤比上緣高出多少
+      if (strict && m.over > 1 || out.some(function (o) { return clash(o, m); })) return;
+      out.push(m);
+    });
+    return out;
+  }
+  // 長的山名會超出上緣時，山景先往下移，還不夠再縮小 (最小 LEAST 倍)
+  var LEAST = .7;
+  function fit(lens) {
+    ppd = want; base = H - (W < 700 ? 92 : 104);
+    for (var i = 0; i < 8; i++) {
+      var high = pick(lens).filter(function (m) { return m.over > 1; }), room = H - 64 - base;
+      if (!high.length || ppd <= want * LEAST) break;
+      if (room > 0) base += Math.min(room, Math.max.apply(null, high.map(function (m) { return m.over; })));
+      else ppd = Math.max(want * LEAST, Math.min.apply(null, high.map(function (m) { return (base - m.len - 24) / m.d[2]; })));
+    }
+    return pick(lens, true);
+  }
+  function build() {
+    var box = $('names'), old = picked && picked.d, font = getComputedStyle(pano).fontFamily; box.textContent = ''; picked = null;
+    ctx.font = '15px ' + font; var lens = place.p.map(function (d) { return ctx.measureText(d[0]).width; });
+    ctx.font = '12px ' + font; lens = place.p.map(function (d, i) { return (lens[i] + 31 + ctx.measureText(height(d[4])).width) * .71; });
+    place.marks = fit(lens); place.marks.forEach(function (m) {
       var e = document.createElement('button'), s; e.type = 'button'; e.className = 'pk'; e.setAttribute('aria-pressed', 'false');
-      e.innerHTML = '<i></i><b></b>'; s = add(e, 'span', d[0]); m.e = e; m.small = add(s, 'small', '');
-      e.style.setProperty('--row', m.row.toFixed(1) + 'px'); e.style.setProperty('--len', (y - m.row).toFixed(1) + 'px');
+      e.innerHTML = '<i></i><b></b>'; s = add(e, 'span', m.d[0]); m.e = e; m.small = add(s, 'small', '');
+      e.style.setProperty('--row', m.row.toFixed(1) + 'px'); e.style.setProperty('--len', (m.y - m.row).toFixed(1) + 'px');
       e.addEventListener('click', function () { if (!moved) { choose(m); } });
-      place.marks.push(m);
     });
     place.marks.sort(function (a, b) { return a.d[1] - b.d[1]; }).forEach(function (m) { box.appendChild(m.e); });
     units(); choose(place.marks.filter(function (m) { return m.d === old; })[0] || place.marks.filter(function (m) { return m.d[0] === place.key; })[0] || place.marks[0]);
@@ -120,7 +140,7 @@
       if (d % 45 === 0) ctx.fillText(T.dirs[d / 45], x, H - 9); else { ctx.globalAlpha = .55; ctx.fillRect(x - .5, H - (d % 15 ? 17 : 21), 1, d % 15 ? 6 : 10); ctx.globalAlpha = 1; }
     }
     place.marks.forEach(function (m) {
-      var p = W / 2 + turn(m.d[1] - az) * ppd, on = p > -120 && p < W + 20;
+      var p = W / 2 + turn(m.d[1] - az) * ppd, on = p > -m.len - 10 && p < W + 20;
       if (on !== m.on) { m.on = on; m.e.classList.toggle('on', on); }
       if (on) m.e.style.transform = 'translate3d(' + p.toFixed(1) + 'px,0,0)';
     });
@@ -128,7 +148,7 @@
   function size() {
     var w = pano.clientWidth, h = pano.clientHeight; if (!place || !w || w === W && h === H) return;   // 山脈的資料可能還在下載
     var dpr = Math.min(2, window.devicePixelRatio || 1), small = w < 700; W = w; H = h; view.width = W * dpr; view.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    base = H - (small ? 92 : 104); var p = place.ppd * (small ? .74 : 1) * Math.min(1.25, Math.max(.8, H / 500)); if (p !== ppd || !place.marks || h !== built) { ppd = p; built = h; build(); }
+    var p = place.ppd * (small ? .74 : 1) * Math.min(1.25, Math.max(.8, H / 500)); if (p !== want || !place.marks || h !== built) { want = p; built = h; build(); }
     draw();
   }
   // 手機上地點排成一列，可以左右滑：把選到的那個移到中間
