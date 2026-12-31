@@ -83,13 +83,13 @@
     add(box, 'strong', d[0]); [height(d[4]), far(d[3]), T.dirs[Math.round(d[1] / 45) % 8]].forEach(function (s) { add(box, 'span', s); box.appendChild(document.createTextNode(' ')); });
   }
   function choose(m) { if (picked) picked.e.setAttribute('aria-pressed', 'false'); picked = m; m.e.setAttribute('aria-pressed', 'true'); tell(); }
-  // 決定要放哪些山名：重要的山先放，太擠的不放。strict：上緣放不下的也不放
+  // 決定要放哪些山名：重要的山先放，太擠的不放。strict：上緣放不下、點會落在下方方位列上的也不放
   function pick(lens, strict) {
     var out = [];
     place.p.forEach(function (d, i) {
       var y = base - d[2] * ppd, m = { d: d, y: y, len: lens[i], row: Math.min(y - 18, base - place.row[Math.round(d[1] / STEP) % place.row.length] * ppd - 22) };
       m.row = Math.min(y - 12, Math.max(m.row, m.len + 30)); m.over = m.len + 24 - y;   // over：標籤比上緣高出多少
-      if (strict && m.over > 1 || out.some(function (o) { return clash(o, m); })) return;
+      if (strict && (m.over > 1 || y > H - 44) || out.some(function (o) { return clash(o, m); })) return;
       out.push(m);
     });
     return out;
